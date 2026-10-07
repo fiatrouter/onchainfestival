@@ -155,7 +155,7 @@
     .rave-gate[hidden] { display: none; }
     .rave-gate::before { content: ''; position: absolute; inset: 0; opacity: .3; background: linear-gradient(rgba(240,198,92,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(240,198,92,.18) 1px, transparent 1px); background-size: 42px 42px; mask-image: radial-gradient(ellipse at center, black, transparent 78%); }
     .rave-gate::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.48)), radial-gradient(circle at center, transparent 12%, rgba(0,0,0,.5) 78%); pointer-events: none; }
-    .rave-gate-art { position: absolute; inset: 5% 8%; z-index: 1; background: url('thegate.png') center / contain no-repeat; filter: drop-shadow(0 0 20px rgba(240,198,92,.14)); mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0,0,0,.86) 66%, transparent 92%); transform: translate(calc(var(--cursor-x, 0) * 10px), calc(var(--cursor-y, 0) * 10px)); transition: transform .18s ease-out; pointer-events: none; }
+    .rave-gate-art { position: absolute; inset: 5% 8%; z-index: 1; background: url('https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/thegate.png') center / contain no-repeat; filter: drop-shadow(0 0 20px rgba(240,198,92,.14)); mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0,0,0,.86) 66%, transparent 92%); transform: translate(calc(var(--cursor-x, 0) * 10px), calc(var(--cursor-y, 0) * 10px)); transition: transform .18s ease-out; pointer-events: none; }
     .rave-gate-confetti { --strip-size: clamp(5rem, 10vw, 9rem); position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
     .rave-gate-confetti img { position: absolute; width: var(--strip-size); height: auto; opacity: .86; filter: drop-shadow(0 4px 10px rgba(0,0,0,.55)); animation: gate-strip-float var(--float-duration, 7s) ease-in-out var(--float-delay, 0s) infinite alternate; }
     .rave-gate-confetti img:nth-child(1) { top: 13%; left: 12%; --tilt: -18deg; --float-duration: 6.5s; }
@@ -338,6 +338,17 @@
     .experience-num { color: var(--gold); font-size: .72rem; letter-spacing: .16em; }
     .experience h3 { margin: .7rem 0 .35rem; font-size: 1.25rem; }
     .experience p { color: var(--muted); font-size: .85rem; }
+    .programme-header { max-width: 760px; margin-bottom: 2.5rem; }
+    .programme-header p { color: var(--muted); }
+    .programme-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .programme-day { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(255,255,255,.12); background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); }
+    .programme-day h3 { margin-bottom: 1.4rem; color: var(--gold-bright); font-size: clamp(1.35rem, 2.5vw, 1.8rem); }
+    .programme-list { display: grid; list-style: none; }
+    .programme-item { display: grid; grid-template-columns: minmax(108px, .75fr) 1.5fr; gap: 1rem; align-items: baseline; padding: .95rem 0; border-top: 1px solid rgba(255,255,255,.1); }
+    .programme-time { color: var(--gold-bright); font-size: .78rem; font-weight: 700; white-space: nowrap; }
+    .programme-event { color: #fff9ed; font-size: .9rem; font-weight: 600; }
+    .programme-tag { display: inline-block; margin-left: .45rem; padding: .18rem .4rem; border: 1px solid rgba(240,198,92,.35); color: var(--gold-bright); font-size: .55rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; vertical-align: .12em; }
+    @media (max-width: 700px) { .programme-days { grid-template-columns: 1fr; } .programme-item { grid-template-columns: minmax(104px, .8fr) 1.3fr; gap: .65rem; } .programme-time { font-size: .72rem; } .programme-event { font-size: .82rem; } }
 
     .tiers { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; align-items: stretch; }
     .tier { display: flex; flex-direction: column; padding: 1.5rem 1.25rem; border: 1px solid rgba(17,17,17,.16); background: rgba(255,255,255,.26); transition: transform .25s ease, background .25s ease, border .25s ease; }
@@ -429,14 +440,14 @@
   <section class="rave-gate" id="rave-gate" role="dialog" aria-modal="true" aria-labelledby="rave-gate-title">
     <div class="rave-gate-art" aria-hidden="true"></div>
     <div class="rave-gate-confetti" aria-hidden="true">
-      <img src="strips/strip1.png" alt="" />
-      <img src="strips/strip2.png" alt="" />
-      <img src="strips/strip1.png" alt="" />
-      <img src="strips/strip2.png" alt="" />
-      <img src="strips/strip1.png" alt="" />
-      <img src="strips/strip2.png" alt="" />
-      <img src="strips/strip1.png" alt="" />
-      <img src="strips/strip2.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip1.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip2.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip1.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip2.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip1.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip2.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip1.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip2.png" alt="" />
     </div>
     <div class="rave-gate-graffiti" aria-hidden="true"><span>ALL // WHITE</span><span>PAAAAARTY</span><span>2 NYTZ</span></div>
     <div class="rave-gate-panel">
@@ -459,6 +470,7 @@
       <a href="#top" class="brand"><span class="brand-mark"><img src="icon.png" alt="Onchain Festival" /></span> Onchain Festival</a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#experience">The vibe</a></li>
+        <li><a href="#programme">Programme</a></li>
         <li><a href="#gallery">2025 gallery</a></li>
         <li><a href="#premium-tables">Premium tables</a></li>
         <li><a href="#tickets">Tickets</a></li>
@@ -518,6 +530,44 @@
           <article class="experience reveal"><span class="experience-num">04 / 06</span><h3>VIP cocktail tables</h3><p>Premium access, bottle service and closer proximity.</p><a class="btn btn-gold tier-ticket frontdesk-cta-button">Tickets <img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" /></a></article>
           <article class="experience reveal"><span class="experience-num">05 / 06</span><h3>Games and art</h3><p>Playable, shareable spaces with real dwell time.</p></article>
           <article class="experience reveal"><span class="experience-num">06 / 06</span><h3>UGC all weekend</h3><p>Content capture rights that keep moving after Sunday.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="programme" aria-labelledby="programme-title">
+      <div class="container">
+        <div class="section-header programme-header reveal">
+          <div class="eyebrow">Two days. One off-duty feeling.</div>
+          <div class="gold-rule"></div>
+          <h2 class="display display-lg" id="programme-title">The programme</h2>
+          <p>Plan your two days at Off-Duty. Times are listed in Lagos local time.</p>
+        </div>
+        <div class="programme-days">
+          <article class="programme-day reveal" aria-labelledby="programme-day-1">
+            <h3 id="programme-day-1">Day 1</h3>
+            <ol class="programme-list">
+              <li class="programme-item"><time class="programme-time">2:00 PM – 4:00 PM</time><span class="programme-event">Games Arena Unlocked</span></li>
+              <li class="programme-item"><time class="programme-time">4:00 PM – 6:00 PM</time><span class="programme-event">Frequency Hour (Silent Disco Vibe)</span></li>
+              <li class="programme-item"><time class="programme-time">5:00 PM – 7:00 PM</time><span class="programme-event">Red Carpet</span></li>
+              <li class="programme-item"><time class="programme-time">6:00 PM</time><span class="programme-event">Main Doors Open</span></li>
+              <li class="programme-item"><time class="programme-time">6:00 PM – 8:00 PM</time><span class="programme-event">Comedy Block</span></li>
+              <li class="programme-item"><time class="programme-time">9:00 PM – 11:00 PM</time><span class="programme-event">Variety Night and Entertainment</span></li>
+              <li class="programme-item"><time class="programme-time">12:00 AM</time><span class="programme-event">Close</span></li>
+            </ol>
+          </article>
+          <article class="programme-day reveal" aria-labelledby="programme-day-2">
+            <h3 id="programme-day-2">Day 2</h3>
+            <ol class="programme-list">
+              <li class="programme-item"><time class="programme-time">2:00 PM – 4:00 PM</time><span class="programme-event">Off Duty Brunch / Open Mic / Pass the Mic</span></li>
+              <li class="programme-item"><time class="programme-time">3:00 PM – 5:00 PM</time><span class="programme-event">Red Carpet</span></li>
+              <li class="programme-item"><time class="programme-time">4:00 PM – 5:00 PM</time><span class="programme-event">Founders Spotlight</span></li>
+              <li class="programme-item"><time class="programme-time">5:00 PM – 5:30 PM</time><span class="programme-event">Sunset Toast</span></li>
+              <li class="programme-item"><time class="programme-time">5:30 PM – 7:00 PM</time><span class="programme-event">Investors Lounge<span class="programme-tag">Badge Only</span></span></li>
+              <li class="programme-item"><time class="programme-time">7:00 PM</time><span class="programme-event">Off Duty Rave</span></li>
+              <li class="programme-item"><time class="programme-time">10:00 PM</time><span class="programme-event">Headline Act</span></li>
+              <li class="programme-item"><time class="programme-time">1:00 AM</time><span class="programme-event">Close</span></li>
+            </ol>
+          </article>
         </div>
       </div>
     </section>
@@ -810,6 +860,7 @@
           <h4>Festival</h4>
           <ul>
             <li><a href="#experience">The vibe</a></li>
+            <li><a href="#programme">Programme</a></li>
             <li><a href="#gallery">2025 gallery</a></li>
             <li><a href="#premium-tables">Premium tables</a></li>
             <li><a href="#tickets">Tickets</a></li>
