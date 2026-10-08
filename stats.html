@@ -31,6 +31,10 @@
     .contact-table { border-collapse: collapse; min-width: 900px; width: 100%; text-align: left; }
     .contact-table th, .contact-table td { border-bottom: 1px solid #6b1e2e; padding: 12px 8px; }
     .contact-table th { color: #c9bdb1; font: 12px sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+    .action-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .send-all-button, .send-button { background: #e8b84b; color: #171014; cursor: pointer; border: 1px solid #6b1e2e; padding: 10px 14px; font: inherit; }
+    .send-button { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .send-all-button:disabled, .send-button:disabled { cursor: not-allowed; opacity: .5; }
     #export-contacts { margin-top: 20px; }
     #export-contacts:disabled { cursor: not-allowed; opacity: .5; }
     @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } form { flex-direction: column; } }
@@ -58,14 +62,17 @@
   <section class="contact-section" aria-live="polite">
     <h2>Ticket follow-up contacts</h2>
     <p>Details saved after a visitor reviews their order. Only for ticket-related follow-up. Showing the latest 500; CSV export includes all records.</p>
+    <div class="action-row">
+      <button id="send-all-contacts" class="send-all-button" type="button" disabled>Send all</button>
+    </div>
     <div class="table-scroll">
       <table class="contact-table">
         <thead><tr>
           <th scope="col">Name / email</th><th scope="col">Phone</th>
           <th scope="col">Guest</th><th scope="col">Guest email</th><th scope="col">Guest phone</th>
-          <th scope="col">Tickets</th><th scope="col">Country</th><th scope="col">Checkout opened</th><th scope="col">Last updated</th>
+          <th scope="col">Tickets</th><th scope="col">Country</th><th scope="col">Checkout opened</th><th scope="col">Last updated</th><th scope="col">Action</th>
         </tr></thead>
-        <tbody id="contact-rows"><tr><td class="country-empty" colspan="9">Load stats to see ticket contacts.</td></tr></tbody>
+        <tbody id="contact-rows"><tr><td class="country-empty" colspan="10">Load stats to see ticket contacts.</td></tr></tbody>
       </table>
     </div>
     <button id="export-contacts" type="button" disabled>Export all contacts as CSV</button>
@@ -73,6 +80,34 @@
   <script>
     const tokenInput = document.getElementById('token');
     const exportContactsButton = document.getElementById('export-contacts');
+    const sendAllContactsButton = document.getElementById('send-all-contacts');
+    const emailTemplate = `Hi [First Name],
+
+You checked out OFF-DUTY.
+
+Now imagine actually being in the room.
+
+On December 5–6, Lagos gets a different kind of weekend.
+
+OFF-DUTY brings technology, culture, music, creativity, founders, builders, creators, and the people shaping what’s next into one unforgettable experience.
+
+No boring conference rooms.
+No predictable networking.
+Just good energy, great people, big ideas, and a night you’ll be talking about long after it ends.
+
+And the room is filling up.
+
+If OFF-DUTY has been sitting somewhere in the back of your mind, this is your sign to stop watching from the outside.
+
+**Get your ticket before you miss the experience.**
+
+[GET YOUR TICKET]
+
+See you OFF-DUTY.
+
+**OFF-DUTY Team**
+Lagos • 5–6 December 2026`;
+    let loadedContacts = [];
 
     function countryName(code) {
       if (typeof Intl.DisplayNames === 'function') {
@@ -87,6 +122,36 @@
       return cell;
     }
 
+    function createGmailComposeUrl(recipients, subject, body) {
+      const url = new URL('https://mail.google.com/mail/');
+      url.searchParams.set('view', 'cm');
+      url.searchParams.set('fs', '1');
+      url.searchParams.set('su', subject);
+      url.searchParams.set('body', body);
+      const cleanRecipients = Array.from(new Set(recipients.filter(Boolean))).filter(Boolean);
+      if (cleanRecipients.length === 1) {
+        url.searchParams.set('to', cleanRecipients[0]);
+      } else if (cleanRecipients.length > 1) {
+        url.searchParams.set('bcc', cleanRecipients.join(','));
+      }
+      return url.toString();
+    }
+
+    function buildEmailForContact(contact) {
+      const firstName = String(contact?.name || 'there').trim().split(/\s+/)[0] || 'friend';
+      return emailTemplate.replace(/\[First Name\]/gi, firstName).replace(/\[GET YOUR TICKET\]/g, 'https://offduty.onchainfestival.com/tickets');
+    }
+
+    function openGmailComposer(recipientEmail, contact) {
+      if (!recipientEmail) {
+        document.getElementById('status').textContent = 'This contact does not have an email address on file.';
+        return;
+      }
+      const subject = 'OFF-DUTY is calling — your ticket is waiting';
+      const body = buildEmailForContact(contact);
+      window.open(createGmailComposeUrl([recipientEmail], subject, body), '_blank', 'noopener,noreferrer');
+    }
+
     async function loadTicketContacts(token) {
       const response = await fetch('/api/stats/ticket-contacts', {
         headers: { 'x-stats-token': token }
@@ -94,24 +159,37 @@
       if (response.status === 401) throw new Error('Invalid stats token');
       if (!response.ok) throw new Error('Ticket contacts unavailable');
       const result = await response.json();
+      loadedContacts = result.contacts || [];
       const rows = document.getElementById('contact-rows');
       rows.replaceChildren();
-      if (!result.contacts.length) {
+      if (!loadedContacts.length) {
+        sendAllContactsButton.disabled = true;
         const row = document.createElement('tr');
         const cell = makeCell('No ticket contacts captured yet.');
-        cell.colSpan = 9;
+        cell.colSpan = 10;
         cell.className = 'country-empty';
         row.append(cell);
         rows.append(row);
         return;
       }
 
-      result.contacts.forEach(function (contact) {
+      sendAllContactsButton.disabled = false;
+      loadedContacts.forEach(function (contact) {
         const row = document.createElement('tr');
         const identity = document.createElement('td');
         identity.textContent = `${contact.name} / ${contact.email}`;
         const ticketList = (contact.tickets || []).map(ticket => `${ticket.ticketTypeRef} x${ticket.quantity}`).join(', ');
         const updatedAt = contact.updatedAt ? new Date(contact.updatedAt).toLocaleString() : '-';
+        const actionCell = document.createElement('td');
+        const sendButton = document.createElement('button');
+        sendButton.type = 'button';
+        sendButton.className = 'send-button';
+        sendButton.textContent = 'Send';
+        sendButton.addEventListener('click', function () {
+          openGmailComposer(contact.email, contact);
+        });
+        actionCell.append(sendButton);
+
         row.append(
           identity,
           makeCell(contact.phone),
@@ -121,11 +199,26 @@
           makeCell(ticketList),
           makeCell(contact.country ? countryName(contact.country) : ''),
           makeCell(contact.checkoutOpened ? 'Yes' : 'No'),
-          makeCell(updatedAt)
+          makeCell(updatedAt),
+          actionCell
         );
         rows.append(row);
       });
     }
+
+    sendAllContactsButton.addEventListener('click', function () {
+      const emails = loadedContacts
+        .map(contact => String(contact.email || '').trim())
+        .filter(Boolean);
+      if (!emails.length) {
+        document.getElementById('status').textContent = 'No email addresses are available to send to.';
+        return;
+      }
+
+      const subject = 'OFF-DUTY is calling — your ticket is waiting';
+      const body = loadedContacts[0] ? buildEmailForContact(loadedContacts[0]) : emailTemplate;
+      window.open(createGmailComposeUrl(emails, subject, body), '_blank', 'noopener,noreferrer');
+    });
 
     document.getElementById('stats-form').addEventListener('submit', async function (event) {
       event.preventDefault();
