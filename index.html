@@ -1160,6 +1160,74 @@
       return price ? ` - ${formatNaira(price)}` : '';
     }
 
+    function showCommunityJoinPrompt() {
+      const existingPrompt = document.getElementById('off-duty-community-prompt');
+      if (existingPrompt) existingPrompt.remove();
+
+      const link = 'https://t.me/OffDuty2026';
+      const prompt = document.createElement('div');
+      prompt.id = 'off-duty-community-prompt';
+      prompt.setAttribute('role', 'status');
+      prompt.setAttribute('aria-live', 'polite');
+      prompt.style.position = 'fixed';
+      prompt.style.left = '50%';
+      prompt.style.bottom = '1.25rem';
+      prompt.style.transform = 'translateX(-50%)';
+      prompt.style.zIndex = '50';
+      prompt.style.width = 'min(90vw, 560px)';
+      prompt.style.pointerEvents = 'none';
+      prompt.style.opacity = '0';
+      prompt.style.transition = 'opacity 0.2s ease';
+
+      const card = document.createElement('div');
+      card.style.pointerEvents = 'auto';
+      card.style.background = 'rgba(11, 11, 11, 0.97)';
+      card.style.border = '1px solid rgba(240, 198, 92, 0.55)';
+      card.style.borderRadius = '18px';
+      card.style.boxShadow = '0 18px 48px rgba(0, 0, 0, 0.42), 0 0 40px rgba(200, 150, 42, 0.18)';
+      card.style.padding = '1rem 1.1rem';
+      card.style.display = 'grid';
+      card.style.gap = '0.45rem';
+      card.style.textAlign = 'center';
+
+      const title = document.createElement('strong');
+      title.textContent = 'Thanks for securing your ticket.';
+      title.style.display = 'block';
+      title.style.color = '#fff9ed';
+      title.style.fontSize = '1rem';
+      title.style.lineHeight = '1.4';
+
+      const description = document.createElement('p');
+      description.textContent = 'Join the OFF-DUTY community for more updates and information.';
+      description.style.margin = '0';
+      description.style.color = 'rgba(239, 237, 232, 0.82)';
+      description.style.fontSize = '0.9rem';
+      description.style.lineHeight = '1.5';
+
+      const communityLink = document.createElement('a');
+      communityLink.href = link;
+      communityLink.target = '_blank';
+      communityLink.rel = 'noopener noreferrer';
+      communityLink.textContent = link;
+      communityLink.style.color = '#f0c65c';
+      communityLink.style.fontWeight = '700';
+      communityLink.style.textDecoration = 'underline';
+      communityLink.style.textUnderlineOffset = '2px';
+      communityLink.style.wordBreak = 'break-word';
+
+      card.append(title, description, communityLink);
+      prompt.appendChild(card);
+      document.body.appendChild(prompt);
+
+      requestAnimationFrame(() => {
+        prompt.style.opacity = '1';
+      });
+
+      setTimeout(() => {
+        prompt.remove();
+      }, 12000);
+    }
+
     function getApiErrorMessage(result, fallback) {
       if (typeof result?.error === 'string') return result.error;
       if (typeof result?.error?.message === 'string') return result.error.message;
@@ -1465,6 +1533,10 @@
       }
     });
     checkoutDialog.addEventListener('close', () => {
+      if (activeLeadCheckoutOpened) {
+        showCommunityJoinPrompt();
+        activeLeadCheckoutOpened = false;
+      }
       checkoutFrame.src = 'about:blank';
       ticketSubmit.disabled = false;
     });
