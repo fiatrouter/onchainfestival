@@ -13,10 +13,38 @@ const statsToken = process.env.STATS_TOKEN;
 const frontdeskApiKey = process.env.FRONTDESK_SECRET_KEY || process.env.FRONTDESK_API_KEY;
 const frontdeskEventSlug = process.env.FRONTDESK_EVENT_SLUG;
 const frontdeskWebhookSecret = process.env.FRONTDESK_WEBHOOK_SECRET;
-const ticketPromoCode = (process.env.TICKET_PROMO_CODE || 'SLOWCO').trim().toUpperCase();
-const ticketPromoDiscountPercent = Number(process.env.TICKET_PROMO_DISCOUNT_PERCENT || 10);
 const frontdeskBaseUrl = 'https://api.frontdesk.africa/v1/store';
 const staticRoot = __dirname;
+
+function parseTicketPromos() {
+  const promoMap = new Map();
+
+  const addPromo = (code, percent) => {
+    const normalizedCode = typeof code === 'string' ? code.trim().toUpperCase() : '';
+    const parsedPercent = Number(percent);
+    if (!normalizedCode || !Number.isFinite(parsedPercent) || parsedPercent <= 0 || parsedPercent > 100) {
+      return;
+    }
+    promoMap.set(normalizedCode, parsedPercent);
+  };
+
+  addPromo(process.env.TICKET_PROMO_CODE || 'SLOWCO', process.env.TICKET_PROMO_DISCOUNT_PERCENT || 10);
+
+  const extraPromos = (process.env.TICKET_PROMO_CODES || '').trim();
+  if (extraPromos) {
+    extraPromos.split(/[;,]/).forEach(rawEntry => {
+      const entry = rawEntry.trim();
+      if (!entry) return;
+      const [rawCode, rawPercent] = entry.includes('=') ? entry.split('=') : entry.includes(':') ? entry.split(':') : [entry, '10'];
+      addPromo(rawCode, rawPercent || 10);
+    });
+  }
+
+  addPromo('W3BRAVE', 10);
+  return [...promoMap.entries()].sort(([left], [right]) => left.localeCompare(right));
+}
+
+const validTicketPromos = parseTicketPromos();
 
 if (!mongoUri) {
   throw new Error('MONGODB_URI is required');
@@ -103,13 +131,21 @@ function requireFrontdeskConfiguration(response) {
 
 function resolveTicketPromo(code) {
   const normalizedCode = typeof code === 'string' ? code.trim().toUpperCase() : '';
-  if (!normalizedCode || !ticketPromoCode || normalizedCode !== ticketPromoCode) {
+  if (!normalizedCode) {
     return { error: 'That promo code is not valid.', status: 400 };
   }
-  if (!Number.isFinite(ticketPromoDiscountPercent) || ticketPromoDiscountPercent <= 0 || ticketPromoDiscountPercent > 100) {
+
+  const promo = validTicketPromos.find(([promoCode]) => promoCode === normalizedCode);
+  if (!promo) {
+    return { error: 'That promo code is not valid.', status: 400 };
+  }
+
+  const discountPercent = Number(promo[1]);
+  if (!Number.isFinite(discountPercent) || discountPercent <= 0 || discountPercent > 100) {
     return { error: 'Promo code discount is not configured correctly.', status: 503 };
   }
-  return { code: ticketPromoCode, discountPercent: ticketPromoDiscountPercent };
+
+  return { code: normalizedCode, discountPercent };
 }
 
 async function frontdeskRequest(url, options = {}) {
@@ -211,7 +247,7 @@ app.post('/api/tickets/checkout', async (request, response) => {
       headers: { 'Idempotency-Key': crypto.randomUUID() },
       body: JSON.stringify({
         tickets: normalizedTickets,
-        ...(normalizedPromoCode ? { discountCode: ticketPromoCode } : {}),
+        ...(normalizedPromoCode ? { discountCode: normalizedPromoCode } : {}),
         contact: {
           name: contact.name.trim().slice(0, 120),
           email: contact.email.trim().slice(0, 200),
