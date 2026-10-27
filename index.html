@@ -710,19 +710,21 @@
           </div>
           <div class="partner-logos" aria-label="Partners">
             <div class="partner-logo-track">
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/guiness.png" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/monster.jpg" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/boat.png" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/gidihouse.jpeg" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/palour.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/guiness.png" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/tradepal.png" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/eko.png" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/amapianodistrict.jpg" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/chekril.jpeg" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/slowco.jpeg" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="partners/guiness.png" alt="Guiness, 2026 partner" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="partners/monster.jpg" alt="Monster, 2026 partner" loading="lazy" /></div>
               <div class="sponsor-logo"><img src="partners/boat.png" alt="Boat, 2026 partner" loading="lazy" /></div>
               <div class="sponsor-logo"><img src="partners/gidihouse.jpeg" alt="Gidi House, 2026 partner" loading="lazy" /></div>
               <div class="sponsor-logo"><img src="partners/palour.png" alt="Palour, 2026 partner" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="partners/guiness.png" alt="Guiness, 2026 partner" loading="lazy" /></div>
               <div class="sponsor-logo"><img src="partners/tradepal.png" alt="tradepal.png, 2026 partner" loading="lazy" /></div>
               <div class="sponsor-logo"><img src="partners/eko.png" alt="Eko, 2026 partner" loading="lazy" /></div>
               <div class="sponsor-logo"><img src="partners/amapianodistrict.jpg" alt="Amapiano District, 2026 partner" loading="lazy" /></div>
@@ -901,8 +903,8 @@
   </footer>
 
   <aside class="offer-countdown" id="offer-countdown" role="timer" aria-label="Limited-time W3BRAVE ticket discount" aria-live="off" hidden>
-    <span class="offer-countdown-label" id="offer-countdown-label">15-minute offer</span>
-    <strong class="offer-countdown-time" id="offer-countdown-time">15:00</strong>
+    <span class="offer-countdown-label" id="offer-countdown-label">4-minute offer</span>
+    <strong class="offer-countdown-time" id="offer-countdown-time">04:00</strong>
   </aside>
 
   <div class="comet-layer" aria-hidden="true">
@@ -927,8 +929,8 @@
     const partnerCards = Array.from(document.querySelectorAll('.partner-showcase .sponsor-logo'));
     const previouslyCards = Array.from(document.querySelectorAll('.sponsor-showcase .sponsor-logo'));
     const cometLayer = document.querySelector('.comet-layer');
-    const offerDeadlineStorageKey = 'offDutyTicketOfferDeadline';
-    const offerDurationMs = 15 * 60 * 1000;
+    const offerDeadlineStorageKey = 'offDutyTicketOfferDeadlineV2';
+    const offerDurationMs = 4 * 60 * 1000;
     let offerDeadline = null;
     let offerCountdownInterval = null;
     const isDesktop = () => window.matchMedia('(min-width: 701px)').matches;
@@ -1141,7 +1143,6 @@
       syncAudioControls();
     });
     raveGateEnter.addEventListener('click', async () => {
-      startOfferCountdown();
       raveAudio.muted = false;
       try {
         await raveAudio.play();
@@ -1498,6 +1499,7 @@
       activeLeadCheckoutOpened = false;
       checkoutContactStatus.textContent = '';
       ticketDialog.showModal();
+      startOfferCountdown();
       resetTicketFlow();
       if (isOfferActive()) {
         ticketPromoCode.value = 'W3BRAVE';
