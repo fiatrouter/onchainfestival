@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#080808" />
-  <meta name="description" content="OFF-DUTY by Onchain Festival. Africa's first tech rave. December 5-6, 2026 in Lagos." />
+  <meta name="description" content="OFF-DUTY by Onchain Festival. Africa's first tech rave. December 9-10, 2026 in Lagos." />
   <meta property="og:title" content="OFF-DUTY 2026 | Onchain Festival" />
-  <meta property="og:description" content="Africa's first tech rave. December 5-6, 2026. Lagos." />
-  <title>OFF-DUTY Dec 5&6 | Onchain Festival</title>
+  <meta property="og:description" content="Africa's first tech rave. December 9-10, 2026. Lagos." />
+  <title>OFF-DUTY Dec 9&10 | Onchain Festival</title>
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,8 +89,15 @@
     .ticket-option-name { display: block; color: #fff9ed; font-size: .96rem; font-weight: 700; }
     .ticket-option-note { display: block; margin-top: .25rem; color: rgba(255,255,255,.48); font-size: .72rem; }
     .ticket-early-bird { display: inline-block; margin-top: .55rem; color: var(--gold-bright); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    .ticket-early-bird::after { content: ' · Ends Oct. 10 · Prices double after'; color: rgba(255,255,255,.55); letter-spacing: .04em; }
-    .ticket-option-price { display: block; margin-top: .45rem; color: var(--gold-bright); font-size: .82rem; font-weight: 700; white-space: nowrap; }
+    .ticket-early-bird[hidden], .ticket-table small[hidden] { display: none; }
+    .ticket-option-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .55rem; margin-top: .45rem; color: var(--gold-bright); font-size: .82rem; font-weight: 700; white-space: nowrap; }
+    .ticket-option-price s { color: rgba(255,255,255,.48); font-size: .72rem; font-weight: 400; }
+    .ticket-option-price strong { color: var(--gold-bright); font-size: inherit; }
+    .ticket-table-price s { display: block; color: rgba(17,17,17,.48); font-size: .78rem; font-weight: 400; }
+    .ticket-table-price strong { display: block; color: var(--ink); }
+    .ticket-sales-proof { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .ticket-sales-proof span, .table-availability { display: inline-block; padding: .55rem .8rem; border: 1px solid rgba(240,198,92,.42); background: rgba(200,150,42,.08); color: var(--gold-bright); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .table-availability { margin: 0 0 1rem; }
     .ticket-option-quantity { display: flex; align-items: center; gap: .5rem; color: rgba(255,255,255,.5); font-size: .72rem; font-weight: 700; }
     .ticket-option-quantity button { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.04); color: var(--fog); cursor: pointer; }
     .ticket-option-quantity button:hover, .ticket-option-quantity button:focus-visible { border-color: var(--gold-bright); color: var(--gold-bright); outline: 0; }
@@ -151,14 +158,18 @@
     .audio-dock button { min-width: 34px; min-height: 30px; padding: .35rem .5rem; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.04); color: var(--fog); cursor: pointer; font-size: .64rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
     .audio-dock button:hover, .audio-dock button:focus-visible { border-color: var(--gold-bright); color: var(--gold-bright); outline: 0; }
     @media (max-width: 700px) { .audio-dock { right: .65rem; bottom: .65rem; gap: .25rem; padding: .28rem; } .audio-dock-label { display: none; } .audio-dock-speaker { padding: 0 .2rem; font-size: .78rem; } .audio-dock button { min-width: 30px; min-height: 26px; padding: .25rem .4rem; font-size: .58rem; } }
-    .offer-countdown { position: fixed; top: 5.6rem; left: 1rem; z-index: 30; display: grid; gap: .1rem; width: 200px; padding: .75rem 1rem; border: 1px solid var(--gold-bright); background: rgba(8,8,8,.94); box-shadow: 0 0 24px rgba(240,198,92,.24); color: #fff9ed; text-align: center; }
+    .offer-countdown { position: fixed; top: 50%; left: 0; z-index: 30; display: flex; align-items: stretch; width: 246px; border: 1px solid var(--gold-bright); background: rgba(8,8,8,.96); box-shadow: 0 0 24px rgba(240,198,92,.24); color: #fff9ed; text-align: center; transform: translateY(-50%); transition: transform .4s ease; }
     .offer-countdown[hidden] { display: none; }
+    .offer-countdown.is-collapsed { transform: translate(calc(-100% + 42px), -50%); }
+    .offer-countdown-content { display: grid; flex: 1; align-content: center; gap: .15rem; min-width: 0; padding: .7rem .45rem .7rem .7rem; }
     .offer-countdown-label { color: var(--gold-bright); font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-    .offer-countdown-time { font-family: 'Bungee', sans-serif; font-size: 1.6rem; line-height: 1.2; }
+    .offer-countdown-time { font-family: 'Bungee', sans-serif; font-size: 1.25rem; line-height: 1.2; }
     .offer-countdown-code { color: rgba(255,255,255,.72); font-size: .65rem; letter-spacing: .08em; }
+    .offer-countdown-toggle { flex: 0 0 42px; display: grid; place-items: center; border: 0; border-left: 1px solid rgba(240,198,92,.42); background: rgba(200,150,42,.12); color: var(--gold-bright); cursor: pointer; font-size: 1.4rem; line-height: 1; }
+    .offer-countdown-toggle:hover, .offer-countdown-toggle:focus-visible { background: rgba(200,150,42,.24); color: #fff9ed; outline: 2px solid var(--gold-bright); outline-offset: -3px; }
     .offer-countdown.expired { border-color: rgba(255,255,255,.3); box-shadow: none; }
     .offer-countdown.expired .offer-countdown-label, .offer-countdown.expired .offer-countdown-time { color: rgba(255,255,255,.55); }
-    @media (max-width: 700px) { .offer-countdown { top: 5.1rem; left: .65rem; width: 136px; padding: .35rem .5rem; gap: 0; } .offer-countdown-label { font-size: .52rem; letter-spacing: .1em; } .offer-countdown-time { font-size: 1.05rem; } }
+    @media (max-width: 700px) { .offer-countdown { width: 218px; } .offer-countdown-content { padding: .55rem .35rem .55rem .55rem; } .offer-countdown-label { font-size: .55rem; letter-spacing: .1em; } .offer-countdown-time { font-size: 1.1rem; } }
     .rave-gate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1.5rem; background: #050505; color: var(--fog); overflow: hidden; }
     .rave-gate[hidden] { display: none; }
     .rave-gate::before { content: ''; position: absolute; inset: 0; opacity: .3; background: linear-gradient(rgba(240,198,92,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(240,198,92,.18) 1px, transparent 1px); background-size: 42px 42px; mask-image: radial-gradient(ellipse at center, black, transparent 78%); }
@@ -495,7 +506,7 @@
         <source src="https://www.pexels.com/download/video/2022396/" type="video/mp4" />
       </video>
       <div class="container hero-content">
-        <div class="hero-kicker"><span class="live-dot"></span> Lagos / December 5-6, 2026</div>
+        <div class="hero-kicker"><span class="live-dot"></span> Lagos / December 9-10, 2026</div>
         <h1 class="display display-xl"><span class="hero-title-line">Conferences are Boring,</span><span class="hero-title-line">this is where you belong</span></h1>
         <!-- put this text under the title: Africa's First Ever Tech Culture Rave -->
         <p class="hero-subtitle">Africa's First Ever Tech Rave</p>
@@ -508,7 +519,7 @@
         <div class="hero-meta">
           <div class="meta-item"><strong>1000</strong><span>Attendees</span></div>
           <div class="meta-item"><strong>2 days</strong><span>Brand immersion</span></div>
-          <div class="meta-item"><strong>15</strong><span>Premium tables</span></div>
+          <div class="meta-item"><strong>1</strong><span>Premium table remaining</span></div>
           <div class="meta-item"><strong>Lagos</strong><span>Nigeria</span></div>
         </div>
       </div>
@@ -587,7 +598,7 @@
           <div class="number"><strong>1,000 Persons</strong><span>Curated room by design</span></div>
           <div class="number"><strong>5</strong><span>Partnership tiers</span></div>
           <a class="number" href="#premium-tables"><strong>15</strong><span>Premium tables</span></a>
-          <div class="number"><strong>Dec 5-6</strong><span>Before the Detty December rush</span></div>
+          <div class="number"><strong>Dec 9-10</strong><span>Before the Detty December rush</span></div>
         </div>
       </div>
     </section>
@@ -599,6 +610,7 @@
           <h3>Reward the people that impacted you the most.</h3>
           <p>Give your highest-performing executives and key drivers the honor they deserve. Reserve a premium table to celebrate wins, spark new ideas, and unwind.</p>
           <p>With only 15 tables available across the entire festival, your table sits among regional CEOs, venture partners, and pioneer founders. Bring your inner circle of business peers to anchor your presence in the room.</p>
+          <p class="table-availability">Only 1 premium table remaining</p>
           <details class="table-reservation-details">
             <summary>Premium table reservation - 5 seats</summary>
             <div class="table-reservation-content">
@@ -625,12 +637,17 @@
     <section class="section section-ash" id="tickets">
       <div class="container">
         <div class="section-header tickets-header reveal"><div class="eyebrow">The Tickets</div><div class="gold-rule"></div><h2 class="display display-lg">Access - three tiers, one crowd</h2></div>
+        <div class="ticket-sales-proof reveal" aria-label="Ticket sales updates">
+          <span>200+ standard tickets sold</span>
+          <span>120+ VIP tickets sold</span>
+          <span>50% off until November 10</span>
+        </div>
         <div class="ticket-table-wrap reveal">
           <table class="ticket-table">
             <thead><tr><th>Tier</th><th>Price</th><th>What's included</th><th>Purpose</th></tr></thead>
             <tbody>
-              <tr><td>VIP Cocktail<small>300 tickets</small></td><td>NGN 80,000<small>per person</small></td><td>Named cocktail table, one complimentary cocktail, headset and finger food. Standing access keeps people moving and mingling.</td><td>The networking engine.</td></tr>
-              <tr><td>General Access<small>500 tickets</small></td><td>NGN 20,000<small>per person</small></td><td>Full festival grounds: stage, food trucks, games and installations. Standing only.</td><td>Volume and energy: the crowd that makes it feel alive.</td></tr>
+              <tr><td>VIP Cocktail<small>120+ tickets sold</small></td><td><span class="ticket-table-price" data-original-price="NGN 80,000" data-sale-price="NGN 40,000"><s>NGN 80,000</s><strong>NGN 40,000</strong></span><small class="ticket-sale-deadline">per person · 50% off through Nov 10</small><small class="ticket-regular-label" hidden>per person</small></td><td>Named cocktail table, one complimentary cocktail, headset and finger food. Standing access keeps people moving and mingling.</td><td>The networking engine.</td></tr>
+              <tr><td>Standard<small>200+ tickets sold</small></td><td><span class="ticket-table-price" data-original-price="NGN 20,000" data-sale-price="NGN 10,000"><s>NGN 20,000</s><strong>NGN 10,000</strong></span><small class="ticket-sale-deadline">per person · 50% off through Nov 10</small><small class="ticket-regular-label" hidden>per person</small></td><td>Full festival grounds: stage, food trucks, games and installations. Standing only.</td><td>Volume and energy: the crowd that makes it feel alive.</td></tr>
               <tr><td>Investor Lounge</td><td>Badge only</td><td>A curated space inside the festival where investors and founders connect: same energy, higher-stakes conversation.</td><td>Strictly by invitation.</td></tr>
             </tbody>
           </table>
@@ -897,14 +914,17 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Bchain Technologies Limited. All rights reserved.</p>
-        <p>Lagos, Nigeria / December 5-6, 2026</p>
+        <p>Lagos, Nigeria / December 9-10, 2026</p>
       </div>
     </div>
   </footer>
 
-  <aside class="offer-countdown" id="offer-countdown" role="timer" aria-label="Limited-time W3BRAVE ticket discount" aria-live="off" hidden>
-    <span class="offer-countdown-label" id="offer-countdown-label">4-minute offer</span>
-    <strong class="offer-countdown-time" id="offer-countdown-time">04:00</strong>
+  <aside class="offer-countdown" id="offer-countdown" aria-label="50% ticket discount ends November 10, 2026" hidden>
+    <div class="offer-countdown-content" role="timer" aria-live="off">
+      <span class="offer-countdown-label" id="offer-countdown-label">50% off · Ends Nov 10</span>
+      <strong class="offer-countdown-time" id="offer-countdown-time"></strong>
+    </div>
+    <button class="offer-countdown-toggle" id="offer-countdown-toggle" type="button" aria-controls="offer-countdown" aria-expanded="false" aria-label="Show ticket discount" title="Show ticket discount">›</button>
   </aside>
 
   <div class="comet-layer" aria-hidden="true">
@@ -919,6 +939,7 @@
     const offerCountdown = document.getElementById('offer-countdown');
     const offerCountdownLabel = document.getElementById('offer-countdown-label');
     const offerCountdownTime = document.getElementById('offer-countdown-time');
+    const offerCountdownToggle = document.getElementById('offer-countdown-toggle');
     const raveAudio = document.getElementById('rave-audio');
     const audioPlay = document.getElementById('audio-play');
     const navLinks = document.getElementById('nav-links');
@@ -929,10 +950,10 @@
     const partnerCards = Array.from(document.querySelectorAll('.partner-showcase .sponsor-logo'));
     const previouslyCards = Array.from(document.querySelectorAll('.sponsor-showcase .sponsor-logo'));
     const cometLayer = document.querySelector('.comet-layer');
-    const offerDeadlineStorageKey = 'offDutyTicketOfferDeadlineV2';
-    const offerDurationMs = 4 * 60 * 1000;
-    let offerDeadline = null;
+    const offerDeadline = new Date('2026-11-11T00:00:00+01:00').getTime();
     let offerCountdownInterval = null;
+    let offerCountdownInitialized = false;
+    let offerCountdownInteracted = false;
     const isDesktop = () => window.matchMedia('(min-width: 701px)').matches;
     const cometTargets = [partnerCards[1] || partnerCards[0], previouslyCards[0], partnerCards[3] || partnerCards[0]];
     let cometState = { x: -30, y: window.innerHeight * .2, vx: 0, vy: 0, targetIndex: 0, lastTime: 0, pauseUntil: 0, sectionWasVisible: false, started: false, finished: false };
@@ -1098,12 +1119,19 @@
 
     function renderOfferCountdown() {
       const remainingSeconds = Math.max(0, Math.ceil((offerDeadline - Date.now()) / 1000));
-      const minutes = Math.floor(remainingSeconds / 60);
-      const seconds = remainingSeconds % 60;
-      offerCountdownTime.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      const days = Math.floor(remainingSeconds / 86400);
+      const hours = Math.floor((remainingSeconds % 86400) / 3600);
+      const minutes = Math.floor((remainingSeconds % 3600) / 60);
+      offerCountdownTime.textContent = `${days}d ${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m`;
       if (remainingSeconds === 0) {
         offerCountdown.classList.add('expired');
         offerCountdownLabel.textContent = 'Offer ended';
+        appliedPromo = null;
+        ticketPromoCode.value = '';
+        ticketPromoStatus.textContent = 'The 50% ticket offer ended on November 10, 2026.';
+        updateTicketOptionPrices();
+        updateStaticTicketPrices();
+        updateCartSummary();
         if (offerCountdownInterval) {
           clearInterval(offerCountdownInterval);
           offerCountdownInterval = null;
@@ -1112,30 +1140,33 @@
     }
 
     function startOfferCountdown() {
-      if (!offerDeadline) {
-        try {
-          const storedDeadline = Number(sessionStorage.getItem(offerDeadlineStorageKey));
-          if (Number.isFinite(storedDeadline) && storedDeadline > 0) offerDeadline = storedDeadline;
-        } catch (error) {
-          console.error('Ticket offer timer storage unavailable:', error.message);
-        }
-      }
-      if (!offerDeadline) {
-        offerDeadline = Date.now() + offerDurationMs;
-        try {
-          sessionStorage.setItem(offerDeadlineStorageKey, String(offerDeadline));
-        } catch (error) {
-          console.error('Ticket offer timer could not be persisted:', error.message);
-        }
-      }
       offerCountdown.hidden = false;
       renderOfferCountdown();
-      if (!offerCountdownInterval) offerCountdownInterval = setInterval(renderOfferCountdown, 250);
+      if (!offerCountdownInterval && isOfferActive()) offerCountdownInterval = setInterval(renderOfferCountdown, 60_000);
+      if (!offerCountdownInitialized) {
+        offerCountdownInitialized = true;
+        setTimeout(() => {
+          if (!offerCountdownInteracted) setOfferCountdownCollapsed(true);
+        }, 10_000);
+      }
+    }
+
+    function setOfferCountdownCollapsed(collapsed) {
+      offerCountdown.classList.toggle('is-collapsed', collapsed);
+      offerCountdownToggle.textContent = collapsed ? '›' : '‹';
+      offerCountdownToggle.setAttribute('aria-expanded', String(!collapsed));
+      offerCountdownToggle.setAttribute('aria-label', `${collapsed ? 'Show' : 'Hide'} ticket discount`);
+      offerCountdownToggle.title = `${collapsed ? 'Show' : 'Hide'} ticket discount`;
     }
 
     function isOfferActive() {
-      return Number.isFinite(offerDeadline) && offerDeadline > Date.now();
+      return offerDeadline > Date.now();
     }
+
+    offerCountdownToggle.addEventListener('click', () => {
+      offerCountdownInteracted = true;
+      setOfferCountdownCollapsed(!offerCountdown.classList.contains('is-collapsed'));
+    });
 
     raveAudio.play().catch(() => {
       raveAudio.muted = true;
@@ -1223,6 +1254,49 @@
     function formatTicketPrice(ticket) {
       const price = getTicketPriceMinor(ticket);
       return price ? ` - ${formatNaira(price)}` : '';
+    }
+
+    function updateTicketOptionPrices() {
+      const saleApplied = isOfferActive() && appliedPromo?.code === 'OFFDUTY50';
+      ticketOptions.querySelectorAll('.ticket-option').forEach(option => {
+        const ticket = ticketTypesByRef.get(option.dataset.ticketRef);
+        const priceElement = option.querySelector('.ticket-option-price');
+        const regularPrice = getTicketPriceMinor(ticket);
+        const saleLabel = option.querySelector('.ticket-early-bird');
+        if (saleApplied && regularPrice > 0) {
+          const originalPrice = document.createElement('s');
+          originalPrice.textContent = formatNaira(regularPrice);
+          const salePrice = document.createElement('strong');
+          salePrice.textContent = formatNaira(Math.round(regularPrice / 2));
+          priceElement.replaceChildren(originalPrice, salePrice);
+          saleLabel.hidden = false;
+        } else {
+          priceElement.textContent = formatTicketPrice(ticket).replace(' - ', '');
+          saleLabel.hidden = true;
+        }
+      });
+    }
+
+    function updateStaticTicketPrices() {
+      const saleActive = isOfferActive();
+      document.querySelectorAll('.ticket-table-price').forEach(priceElement => {
+        const salePrice = priceElement.dataset.salePrice;
+        const originalPrice = priceElement.dataset.originalPrice;
+        if (saleActive) {
+          const original = document.createElement('s');
+          original.textContent = originalPrice;
+          const sale = document.createElement('strong');
+          sale.textContent = salePrice;
+          priceElement.replaceChildren(original, sale);
+        } else {
+          const regular = document.createElement('strong');
+          regular.textContent = originalPrice;
+          priceElement.replaceChildren(regular);
+        }
+        const cell = priceElement.closest('td');
+        cell.querySelector('.ticket-sale-deadline').hidden = !saleActive;
+        cell.querySelector('.ticket-regular-label').hidden = saleActive;
+      });
     }
 
     function showCommunityJoinPrompt() {
@@ -1313,11 +1387,13 @@
         if (!response.ok) throw new Error(getApiErrorMessage(result, 'Unable to apply promo code.'));
         appliedPromo = result;
         ticketPromoStatus.textContent = `${result.code} applied: ${result.discountPercent}% off.`;
+        updateTicketOptionPrices();
         updateCartSummary();
       } catch (error) {
         appliedPromo = null;
         ticketPromoStatus.textContent = error.message;
         ticketPromoStatus.classList.add('error');
+        updateTicketOptionPrices();
         updateCartSummary();
       } finally {
         ticketApplyPromo.disabled = false;
@@ -1380,11 +1456,10 @@
         const option = document.createElement('div');
         option.className = 'ticket-option';
         option.dataset.ticketRef = ticket.ref;
-        option.innerHTML = '<span><strong class="ticket-option-name"></strong><small class="ticket-option-note"></small><small class="ticket-early-bird">Early bird</small><strong class="ticket-option-price"></strong></span><div class="ticket-option-quantity"><button type="button" data-quantity-delta="-1" aria-label="Remove one ticket">-</button><output class="ticket-option-count">0</output><button type="button" data-quantity-delta="1" aria-label="Add one ticket">+</button></div>';
+        option.innerHTML = '<span><strong class="ticket-option-name"></strong><small class="ticket-option-note"></small><small class="ticket-early-bird">50% off · Through Nov 10, 2026</small><strong class="ticket-option-price"></strong></span><div class="ticket-option-quantity"><button type="button" data-quantity-delta="-1" aria-label="Remove one ticket">-</button><output class="ticket-option-count">0</output><button type="button" data-quantity-delta="1" aria-label="Add one ticket">+</button></div>';
         const ticketName = getTicketText(ticket.name || ticket.label, 'Ticket');
         option.querySelector('.ticket-option-name').textContent = ticketName;
         option.querySelector('.ticket-option-note').textContent = getTicketText(ticket.description || ticket.subtitle, 'Festival access');
-        option.querySelector('.ticket-option-price').textContent = formatTicketPrice(ticket).replace(' - ', '');
         option.querySelector('[data-quantity-delta="-1"]').setAttribute('aria-label', `Remove one ${ticketName}`);
         option.querySelector('[data-quantity-delta="1"]').setAttribute('aria-label', `Add one ${ticketName}`);
         option.querySelectorAll('[data-quantity-delta]').forEach(button => button.addEventListener('click', () => {
@@ -1394,6 +1469,7 @@
         ticketTypesByRef.set(ticket.ref, ticket);
         return option;
       }));
+      updateTicketOptionPrices();
       ticketTypesLoaded = true;
       updateCartSummary();
     }
@@ -1499,16 +1575,18 @@
       activeLeadCheckoutOpened = false;
       checkoutContactStatus.textContent = '';
       ticketDialog.showModal();
-      startOfferCountdown();
       resetTicketFlow();
       if (isOfferActive()) {
-        ticketPromoCode.value = 'W3BRAVE';
-        applyTicketPromo('W3BRAVE');
+        startOfferCountdown();
+        ticketPromoCode.value = 'OFFDUTY50';
+        await applyTicketPromo('OFFDUTY50');
       }
       ticketStatus.textContent = 'Loading live ticket options...';
       try { await loadTicketTypes(); ticketStatus.textContent = ''; }
       catch (error) { ticketStatus.textContent = error.message; }
     }));
+    updateStaticTicketPrices();
+    startOfferCountdown();
     if (new URLSearchParams(window.location.search).get('tickets') === '1') {
       document.querySelector('.frontdesk-cta-button').click();
     }

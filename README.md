@@ -15,7 +15,7 @@ The site records page views and clicks on `.frontdesk-cta-button` through a same
 
    `FRONTDESK_API_KEY` values beginning with `fd_pk_` are publishable keys and cannot open paid checkouts. Never put an `fd_sk_` key in frontend code.
    In Frontdesk, add `https://onchainfestival.org/api/frontdesk/webhook` as the webhook destination and copy its signing secret into `FRONTDESK_WEBHOOK_SECRET`.
-   The ticket promo supports multiple discount codes; the defaults are `SLOWCO` and `W3BRAVE` at 10% each. To override or add more promos, set `TICKET_PROMO_CODE` / `TICKET_PROMO_DISCOUNT_PERCENT` for the primary match, or use `TICKET_PROMO_CODES` with entries like `SLOWCO=10,W3BRAVE=10`. Also create the matching discount codes in the Frontdesk event settings: the app validates the code and forwards it to Frontdesk, which calculates the payable total.
+   The ticket promo supports multiple discount codes; the defaults are `SLOWCO` and `W3BRAVE` at 10% each. The `OFFDUTY50` sale code is automatically applied for 50% off through November 10, 2026 (Lagos time). Create the matching `OFFDUTY50` discount in Frontdesk event settings at 50%: the app validates and forwards the code, while Frontdesk calculates the payable total. To override or add other promos, set `TICKET_PROMO_CODE` / `TICKET_PROMO_DISCOUNT_PERCENT` for the primary match, or use `TICKET_PROMO_CODES` with entries like `SLOWCO=10,W3BRAVE=10`.
 
 3. In this folder, install dependencies once:
 

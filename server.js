@@ -15,6 +15,7 @@ const frontdeskEventSlug = process.env.FRONTDESK_EVENT_SLUG;
 const frontdeskWebhookSecret = process.env.FRONTDESK_WEBHOOK_SECRET;
 const frontdeskBaseUrl = 'https://api.frontdesk.africa/v1/store';
 const staticRoot = __dirname;
+const ticketSaleDeadline = new Date('2026-11-11T00:00:00+01:00').getTime();
 
 function parseTicketPromos() {
   const promoMap = new Map();
@@ -41,6 +42,7 @@ function parseTicketPromos() {
   }
 
   addPromo('W3BRAVE', 10);
+  addPromo('OFFDUTY50', 50);
   return [...promoMap.entries()].sort(([left], [right]) => left.localeCompare(right));
 }
 
@@ -138,6 +140,9 @@ function resolveTicketPromo(code) {
   const promo = validTicketPromos.find(([promoCode]) => promoCode === normalizedCode);
   if (!promo) {
     return { error: 'That promo code is not valid.', status: 400 };
+  }
+  if (normalizedCode === 'OFFDUTY50' && Date.now() >= ticketSaleDeadline) {
+    return { error: 'The 50% ticket offer ended on November 10, 2026.', status: 400 };
   }
 
   const discountPercent = Number(promo[1]);
