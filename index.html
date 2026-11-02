@@ -8,6 +8,11 @@
   <meta property="og:title" content="OFF-DUTY 2026 | Onchain Festival" />
   <meta property="og:description" content="Africa's first tech rave. December 9-10, 2026. Lagos." />
   <title>OFF-DUTY Dec 9&10 | Onchain Festival</title>
+  <script>
+    if (window.location.hash === '#referrals') {
+      history.replaceState(history.state, '', `${window.location.pathname}${window.location.search}`);
+    }
+  </script>
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -337,6 +342,30 @@
     .stats-header { margin-bottom: 2rem; }
     .stats-header p { color: var(--muted); }
     @media (min-width: 901px) { .stats-header { max-width: 100%; } .stats-header p { max-width: 720px; } }
+    .referral-section { background: radial-gradient(ellipse at 12% 18%, rgba(200,150,42,.1), transparent 38%), #0b0b0b; }
+    .referral-header { max-width: 760px; margin-bottom: 2.5rem; }
+    .referral-header p { color: var(--muted); }
+    .referral-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    .referral-panel { min-width: 0; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(255,255,255,.12); background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); }
+    .referral-panel h3 { margin-bottom: .65rem; color: #fff9ed; font-size: 1.15rem; }
+    .referral-panel > p { margin-bottom: 1.3rem; color: var(--muted); font-size: .85rem; }
+    .referral-panel label { display: block; margin: .9rem 0 .4rem; color: var(--fog); font-size: .78rem; font-weight: 700; }
+    .referral-panel input, .referral-panel textarea { width: 100%; min-height: 48px; padding: .8rem 1rem; border: 1px solid rgba(255,255,255,.2); border-radius: 0; outline: 0; background: rgba(0,0,0,.4); color: var(--fog); font: inherit; }
+    .referral-panel textarea { min-height: 90px; resize: vertical; }
+    .referral-panel input:focus, .referral-panel textarea:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 2px rgba(240,198,92,.14); }
+    .referral-panel input::placeholder, .referral-panel textarea::placeholder { color: rgba(255,255,255,.4); }
+    .referral-panel .btn { margin-top: 1rem; }
+    .referral-link-output { display: flex; gap: .6rem; margin-top: 1rem; }
+    .referral-link-output input { min-width: 0; }
+    .referral-link-output button { flex: 0 0 auto; border: 1px solid var(--gold); padding: .6rem .9rem; background: transparent; color: var(--gold-bright); cursor: pointer; }
+    .referral-status { min-height: 1.6em; margin-top: .9rem; color: var(--gold-bright); font-size: .82rem; }
+    .referral-results { margin-top: 1.5rem; }
+    .referral-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    .referral-metric { padding: .9rem; border: 1px solid rgba(255,255,255,.1); background: rgba(0,0,0,.24); }
+    .referral-metric strong { display: block; color: var(--gold-bright); font-size: 1.45rem; line-height: 1.2; overflow-wrap: anywhere; }
+    .referral-metric span { display: block; margin-top: .35rem; color: var(--muted); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; }
+    .referral-claim-note { margin: 1rem 0 0; color: var(--muted); font-size: .78rem; }
+    .referral-disclaimer { margin-top: 1rem; color: rgba(255,255,255,.4); font-size: .72rem; }
     .numbers { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .number { padding: 2.2rem 1.4rem; border-right: 1px solid var(--line); }
     .number:last-child { border: 0; }
@@ -449,6 +478,8 @@
     @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @keyframes logo-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @media (max-width: 700px) { .comet-layer { display: none !important; } .partner-showcase-header { display: block; } .partner-showcase-header p { margin-top: .7rem; text-align: left; } .sponsor-logos, .partner-logos { overflow: hidden; } .sponsor-logo-track, .partner-logo-track { display: flex !important; width: max-content; min-width: max-content; gap: .8rem; padding-bottom: .25rem; animation: logo-marquee 18s linear infinite; will-change: transform; } .marquee-duplicate { display: grid !important; } .sponsor-logo, .partner-logo { flex: 0 0 auto; width: min(42vw, 170px); min-width: 150px; min-height: 92px; animation: none !important; } }
+    @media (max-width: 900px) { .referral-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 500px) { .referral-link-output { flex-wrap: wrap; } .referral-link-output button { flex: 1 1 100%; min-height: 44px; } }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } .hero-title-line { opacity: 1; transform: none; animation: none; } .hero-title-line + .hero-title-line { display: none; } }
     @media (max-width: 900px) { .nav-links { display: none; } .mobile-toggle { display: block; } .nav-links.open { position: absolute; top: 4.5rem; left: 1rem; right: 1rem; display: grid; gap: 1rem; padding: 1.2rem; background: rgba(8,8,8,.96); border: 1px solid var(--line); } .tiers { grid-template-columns: repeat(3, 1fr); } .audience-grid { gap: 2rem; } .tier-mainstage { grid-column: span 3; } .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; } .off-duty-intro { display: block; } .off-duty-intro .section-header { margin-bottom: 1rem; } .off-duty-scene { display: none; } .inspo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 700px) { .container { width: min(var(--max), calc(100% - 2rem)); } .hero-content { padding: 8rem 0 3rem; } .hero h1 { height: 2.15em; font-size: clamp(2.2rem, 11vw, 4.5rem); } .hero-title-line { left: 50%; max-width: 100%; overflow-wrap: anywhere; } .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2.7rem; } .hero-actions .btn { width: 100% !important; min-height: 42px; padding: .62rem .95rem; font-size: .68rem; letter-spacing: .025em; } .hero-side-note { display: none; } .hero-meta { gap: 1.1rem; } .meta-item strong { font-size: .86rem; } .section { padding: 5.5rem 0; } .audience-grid { grid-template-columns: 1fr; } .audience-art { min-height: 330px; order: 2; } .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 160px 160px; } .gallery-card:first-child { grid-column: span 2; grid-row: span 1; } .numbers { grid-template-columns: 1fr 1fr; } .number:nth-child(2) { border-right: 0; } .number:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .experiences { grid-template-columns: 1fr 1fr; } .experience { min-height: 230px; padding: 1.3rem; } .off-duty-confetti { font-size: .48rem; letter-spacing: .1em; } .tiers { grid-template-columns: 1fr; } .tier { min-height: auto; } .tier-mainstage { grid-column: auto; display: block; } .tier-mainstage .tier-list { margin-top: 1.2rem; } .tier-price { margin-top: 1.2rem; } .inspo-grid { grid-template-columns: 1fr; } .sponsor-logo { width: 150px; min-height: 92px; padding: 0; } .final-cta h2 { font-size: clamp(2.2rem, 11vw, 4rem); } .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; } .footer-bottom { align-items: flex-start; flex-direction: column; } .ticket-dialog-inner { padding: 1.5rem; } .ticket-dialog h2 { font-size: 1.8rem; } .ticket-steps { gap: .45rem; } .ticket-step { font-size: .56rem; letter-spacing: .1em; } .ticket-details-grid { grid-template-columns: 1fr; } .ticket-details-grid label:last-child { grid-column: auto; } .ticket-actions { flex-direction: column-reverse; } .ticket-actions .btn { width: 100% !important; max-width: 100%; } }
@@ -493,6 +524,7 @@
         <li><a href="#gallery">2025 gallery</a></li>
         <li><a href="#premium-tables">Premium tables</a></li>
         <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#referrals">Referrals</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <a class="btn btn-gold nav-cta frontdesk-cta-button">Get tickets</a>
@@ -506,7 +538,7 @@
         <source src="https://www.pexels.com/download/video/2022396/" type="video/mp4" />
       </video>
       <div class="container hero-content">
-        <div class="hero-kicker"><span class="live-dot"></span> Lagos / December 9-10, 2026</div>
+        <div class="hero-kicker"><span class="live-dot"></span> Lagos / Now December 9-10, 2026</div>
         <h1 class="display display-xl"><span class="hero-title-line">Conferences are Boring,</span><span class="hero-title-line">this is where you belong</span></h1>
         <!-- put this text under the title: Africa's First Ever Tech Culture Rave -->
         <p class="hero-subtitle">Africa's First Ever Tech Rave</p>
@@ -653,6 +685,59 @@
           </table>
         </div>
         <div style="text-align:center;margin-top:2.5rem" class="reveal"><a class="btn btn-gold frontdesk-cta-button">Get tickets / reserve a table <img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" /></a></div>
+      </div>
+    </section>
+
+    <section class="section section-dark referral-section" id="referrals" aria-labelledby="referrals-title">
+      <div class="container">
+        <div class="section-header referral-header reveal">
+          <div class="eyebrow">Bring your people</div><div class="gold-rule"></div>
+          <h2 class="display display-lg" id="referrals-title">Share the energy. Earn 5%.</h2>
+          <p>Anyone can create a personal referral link with their email. Earn 5% on completed purchases made through your link. Track link visits, ticket buyers, and your earnings below.</p>
+        </div>
+        <div class="referral-grid reveal">
+          <div class="referral-panel">
+            <h3>Create your link</h3>
+            <p>Enter your email to create a personal link. You don't need to have purchased a ticket.</p>
+            <form id="referral-create-form">
+              <label for="referral-buyer-email">Your email</label>
+              <input id="referral-buyer-email" name="email" type="email" autocomplete="email" maxlength="200" required placeholder="you@example.com" />
+              <button class="btn btn-gold" type="submit">Create referral link</button>
+            </form>
+            <div class="referral-link-output" id="referral-created-link" hidden>
+              <input id="referral-created-url" type="text" readonly aria-label="Your referral link" />
+              <button id="referral-copy-link" type="button">Copy</button>
+            </div>
+            <p class="referral-status" id="referral-create-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="referral-panel">
+            <h3>Look up a referral link</h3>
+            <p>Paste a referral URL or code to see how many people visited, how many bought tickets, and the commission earned.</p>
+            <form id="referral-lookup-form">
+              <label for="referral-search">Referral link or code</label>
+              <input id="referral-search" name="link" type="text" maxlength="500" required placeholder="Paste a link or enter its code" />
+              <button class="btn btn-ghost" type="submit">Search referral</button>
+            </form>
+            <p class="referral-status" id="referral-lookup-status" role="status" aria-live="polite"></p>
+            <div class="referral-results" id="referral-results" hidden>
+              <div class="referral-metrics" aria-live="polite">
+                <div class="referral-metric"><strong id="referral-invites">0</strong><span>Invites opened</span></div>
+                <div class="referral-metric"><strong id="referral-buyers">0</strong><span>Ticket buyers</span></div>
+                <div class="referral-metric"><strong id="referral-tickets">0</strong><span>Tickets sold</span></div>
+                <div class="referral-metric"><strong id="referral-earnings">NGN 0</strong><span>Commission earned</span></div>
+              </div>
+              <p class="referral-claim-note" id="referral-claim-note"></p>
+              <form id="referral-claim-form" hidden>
+                <label for="referral-claim-email">Ticket purchase email</label>
+                <input id="referral-claim-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+                <label for="referral-payout-details">Payout details</label>
+                <textarea id="referral-payout-details" name="payoutDetails" maxlength="500" required placeholder="Bank name, account name, and account number"></textarea>
+                <button class="btn btn-gold" type="submit">Request payout</button>
+              </form>
+            </div>
+            <p class="referral-disclaimer">Claims open 48 hours before the event and are reviewed and paid manually. Referral stats are public to anyone with the link; payout details are only shown in the protected stats dashboard.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -914,7 +999,7 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Bchain Technologies Limited. All rights reserved.</p>
-        <p>Lagos, Nigeria / December 9-10, 2026</p>
+        <p>Lagos, Nigeria / New Date: December 9-10, 2026</p>
       </div>
     </div>
   </footer>
@@ -1241,6 +1326,31 @@
     let appliedPromo = null;
     let activeLeadId = null;
     let activeLeadCheckoutOpened = false;
+    const referralStorageKey = 'onchain-festival-referral';
+    const incomingReferralCode = new URLSearchParams(window.location.search).get('ref');
+    let activeReferralCode = null;
+    if (typeof incomingReferralCode === 'string' && /^[\da-f]{12}$/i.test(incomingReferralCode)) {
+      activeReferralCode = incomingReferralCode.toLowerCase();
+      try {
+        localStorage.setItem(referralStorageKey, JSON.stringify({
+          code: activeReferralCode,
+          expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000
+        }));
+      } catch (error) {
+        // The current URL still carries referral attribution when browser storage is disabled.
+      }
+    } else {
+      try {
+        const storedReferral = JSON.parse(localStorage.getItem(referralStorageKey) || 'null');
+        if (storedReferral?.expiresAt > Date.now() && /^[\da-f]{12}$/i.test(storedReferral.code || '')) {
+          activeReferralCode = storedReferral.code.toLowerCase();
+        } else {
+          localStorage.removeItem(referralStorageKey);
+        }
+      } catch (error) {
+        activeReferralCode = null;
+      }
+    }
 
     function getTicketPriceMinor(ticket) {
       const price = ticket?.priceMinor ?? ticket?.prices?.find(item => item.currency === 'NGN')?.amountMinor;
@@ -1663,6 +1773,7 @@
           body: JSON.stringify({
             tickets: selectedTickets,
             promoCode: appliedPromo?.code || '',
+            referralCode: activeReferralCode || '',
             contact: { name: formData.get('name'), email: formData.get('email'), phone: formData.get('phone') }
           })
         });
@@ -1693,6 +1804,134 @@
       ticketSubmit.disabled = false;
     });
     document.getElementById('checkout-dialog-close').addEventListener('click', () => checkoutDialog.close());
+
+    const referralCreateForm = document.getElementById('referral-create-form');
+    const referralLookupForm = document.getElementById('referral-lookup-form');
+    const referralClaimForm = document.getElementById('referral-claim-form');
+    const referralSearch = document.getElementById('referral-search');
+    const referralLookupStatus = document.getElementById('referral-lookup-status');
+    const referralResults = document.getElementById('referral-results');
+    let activeReferralStats = null;
+
+    function formatReferralMoney(amountMinor, currency) {
+      return new Intl.NumberFormat('en-NG', {
+        style: 'currency',
+        currency: currency || 'NGN',
+        maximumFractionDigits: 2
+      }).format((amountMinor || 0) / 100);
+    }
+
+    async function loadReferralStats(link) {
+      referralLookupStatus.textContent = 'Searching...';
+      referralResults.hidden = true;
+      try {
+        const response = await fetch(`/api/referrals/lookup?link=${encodeURIComponent(link)}`);
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Unable to load referral stats.');
+        const stats = result.stats;
+        activeReferralStats = stats;
+        document.getElementById('referral-invites').textContent = stats.invites;
+        document.getElementById('referral-buyers').textContent = stats.buyers;
+        document.getElementById('referral-tickets').textContent = stats.tickets;
+        document.getElementById('referral-earnings').textContent = formatReferralMoney(stats.earnedMinor, stats.currency);
+        const claimNote = document.getElementById('referral-claim-note');
+        if (!stats.claimOpensAt) {
+          claimNote.textContent = 'Claim date is not configured. Please contact the OFF-DUTY team.';
+        } else if (!stats.canClaim) {
+          claimNote.textContent = `Claims open ${new Date(stats.claimOpensAt).toLocaleString()}.`;
+        } else if (stats.pendingClaim) {
+          claimNote.textContent = 'A claim for this link is awaiting manual review.';
+        } else if (stats.availableMinor <= 0) {
+          claimNote.textContent = 'There are no unclaimed earnings available.';
+        } else {
+          claimNote.textContent = `Available to request: ${formatReferralMoney(stats.availableMinor, stats.currency)}.`;
+        }
+        referralClaimForm.hidden = !stats.canClaim || stats.pendingClaim || stats.availableMinor <= 0;
+        referralLookupStatus.textContent = '';
+        referralResults.hidden = false;
+        return stats;
+      } catch (error) {
+        activeReferralStats = null;
+        referralLookupStatus.textContent = error.message;
+        return null;
+      }
+    }
+
+    referralCreateForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const status = document.getElementById('referral-create-status');
+      const email = document.getElementById('referral-buyer-email').value.trim();
+      status.textContent = 'Checking ticket purchase...';
+      try {
+        const response = await fetch('/api/referrals', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Unable to create referral link.');
+        const link = new URL('/', window.location.origin);
+        link.searchParams.set('ref', result.code);
+        document.getElementById('referral-created-url').value = link.toString();
+        document.getElementById('referral-created-link').hidden = false;
+        status.textContent = 'Your referral link is ready.';
+        referralSearch.value = result.code;
+        await loadReferralStats(result.code);
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+
+    document.getElementById('referral-copy-link').addEventListener('click', async () => {
+      const link = document.getElementById('referral-created-url').value;
+      const status = document.getElementById('referral-create-status');
+      try {
+        await navigator.clipboard.writeText(link);
+        status.textContent = 'Referral link copied.';
+      } catch (error) {
+        status.textContent = 'Copy is unavailable. Select and copy the link above.';
+      }
+    });
+
+    referralLookupForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      await loadReferralStats(referralSearch.value.trim());
+    });
+
+    referralClaimForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!activeReferralStats) return;
+      const status = document.getElementById('referral-claim-note');
+      const submit = referralClaimForm.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      status.textContent = 'Submitting claim request...';
+      try {
+        const response = await fetch('/api/referrals/claims', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            link: referralSearch.value.trim(),
+            email: document.getElementById('referral-claim-email').value.trim(),
+            payoutDetails: document.getElementById('referral-payout-details').value.trim()
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Unable to submit claim request.');
+        referralClaimForm.reset();
+        await loadReferralStats(referralSearch.value.trim());
+        status.textContent = `Claim request submitted for ${formatReferralMoney(result.amountMinor, result.currency)}.`;
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    const initialReferralCode = new URLSearchParams(window.location.search).get('ref');
+    if (initialReferralCode && /^[\da-f]{12}$/i.test(initialReferralCode)) {
+      referralSearch.value = initialReferralCode;
+      loadReferralStats(initialReferralCode);
+    }
   </script>
 </body>
 </html>

@@ -16,6 +16,8 @@ const frontdeskWebhookSecret = process.env.FRONTDESK_WEBHOOK_SECRET;
 const frontdeskBaseUrl = 'https://api.frontdesk.africa/v1/store';
 const staticRoot = __dirname;
 const ticketSaleDeadline = new Date('2026-11-11T00:00:00+01:00').getTime();
+const referralClaimOpensAt = new Date(process.env.REFERRAL_CLAIM_OPENS_AT || '2026-12-07T00:00:00+01:00');
+const referralAttributionWindowMs = 30 * 24 * 60 * 60 * 1000;
 
 function parseTicketPromos() {
   const promoMap = new Map();
@@ -59,6 +61,11 @@ const mongoClient = new MongoClient(mongoUri, {
 });
 let events;
 let ticketContacts;
+let referrals;
+let referralVisits;
+let referralAttributions;
+let ticketSales;
+let referralClaims;
 
 const rateBuckets = new Map();
 function rateLimit(request, response, next) {
@@ -101,24 +108,49 @@ async function initializeDatabase() {
   const database = mongoClient.db(databaseName);
   events = database.collection('events');
   ticketContacts = database.collection('ticketContacts');
+  referrals = database.collection('referrals');
+  referralVisits = database.collection('referralVisits');
+  referralAttributions = database.collection('referralAttributions');
+  ticketSales = database.collection('ticketSales');
+  referralClaims = database.collection('referralClaims');
   await Promise.all([
     events.createIndex({ createdAt: -1 }),
     events.createIndex({ eventType: 1, createdAt: -1 }),
     ticketContacts.createIndex({ flowId: 1 }, { unique: true }),
-    ticketContacts.createIndex({ updatedAt: -1 })
+    ticketContacts.createIndex({ updatedAt: -1 }),
+    referrals.createIndex({ email: 1 }, { unique: true }),
+    referrals.createIndex({ code: 1 }, { unique: true }),
+    referralVisits.createIndex({ code: 1, visitorId: 1 }, { unique: true }),
+    referralAttributions.createIndex({ email: 1, createdAt: -1 }),
+    referralAttributions.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+    ticketSales.createIndex({ orderRef: 1 }, { unique: true }),
+    ticketSales.createIndex({ referralCode: 1, createdAt: -1 }),
+    ticketSales.createIndex({ email: 1 }),
+    referralClaims.createIndex({ code: 1, activeClaim: 1 }, {
+      unique: true,
+      partialFilterExpression: { activeClaim: true }
+    }),
+    referralClaims.createIndex({ createdAt: -1 })
   ]);
 }
 
 function ensureDatabase(request, response, next) {
+  connectDatabase().then(() => next()).catch((error) => {
+    console.error('Database connection failed:', error.message);
+    response.status(503).json({ error: 'Tracking service unavailable' });
+  });
+}
+
+async function connectDatabase() {
   if (!databaseReady) {
     databaseReady = initializeDatabase();
   }
-
-  databaseReady.then(() => next()).catch((error) => {
-    console.error('Database connection failed:', error.message);
+  try {
+    await databaseReady;
+  } catch (error) {
     databaseReady = undefined;
-    response.status(503).json({ error: 'Tracking service unavailable' });
-  });
+    throw error;
+  }
 }
 
 function requireFrontdeskConfiguration(response) {
@@ -172,7 +204,101 @@ async function frontdeskRequest(url, options = {}) {
   return body;
 }
 
-app.post('/api/frontdesk/webhook', (request, response) => {
+function getWebhookObjects(event) {
+  const objects = [];
+  const pending = [{ value: event, depth: 0 }];
+  const seen = new Set();
+  const nestedKeys = ['data', 'payload', 'order', 'payment', 'customer', 'buyer', 'contact', 'attendee'];
+  while (pending.length) {
+    const { value, depth } = pending.shift();
+    if (!value || typeof value !== 'object' || Array.isArray(value) || seen.has(value)) continue;
+    seen.add(value);
+    objects.push(value);
+    if (depth >= 3) continue;
+    nestedKeys.forEach(key => {
+      if (value[key] && typeof value[key] === 'object') {
+        pending.push({ value: value[key], depth: depth + 1 });
+      }
+    });
+  }
+  return objects;
+}
+
+function firstString(objects, keys) {
+  for (const object of objects) {
+    for (const key of keys) {
+      const value = object[key];
+      if (typeof value === 'string' && value.trim()) return value.trim();
+    }
+  }
+  return '';
+}
+
+function normalizePaidTicketEvent(event) {
+  const objects = getWebhookObjects(event);
+  const eventName = firstString([event], ['type', 'event', 'name']).toLowerCase();
+  const statuses = objects.map(object => object.status).filter(value => typeof value === 'string').join(' ').toLowerCase();
+  const paidEvent = /paid|succeed|success|complete|confirmed|ticket\.(issued|purchased)|order\.fulfilled/.test(eventName);
+  const paidStatus = /paid|succeed|success|complete|confirmed/.test(statuses);
+  if (/refund|cancel|fail|declin|expired/.test(`${eventName} ${statuses}`) || (!paidEvent && !paidStatus)) {
+    return null;
+  }
+
+  const email = firstString(objects, ['email']).toLowerCase();
+  const orderRef = firstString(objects, ['orderRef', 'orderId', 'checkoutRef', 'paymentRef', 'reference'])
+    || firstString(objects.slice(1), ['id'])
+    || firstString([event], ['id']);
+  const currency = firstString(objects, ['currency']).toUpperCase() || 'NGN';
+  const minorAmountKeys = ['paidAmountMinor', 'amountPaidMinor', 'totalAmountMinor', 'amountMinor', 'totalMinor'];
+  const majorAmountKeys = ['paidAmount', 'amountPaid', 'totalAmount', 'total', 'amount'];
+  let paidAmountMinor = null;
+  for (const object of objects) {
+    const minorAmount = minorAmountKeys.map(key => object[key]).find(value => value !== undefined && value !== null);
+    if (minorAmount !== undefined) {
+      const parsed = Number(minorAmount);
+      if (Number.isFinite(parsed) && parsed >= 0) paidAmountMinor = Math.round(parsed);
+      break;
+    }
+  }
+  if (paidAmountMinor === null) {
+    for (const object of objects) {
+      const majorAmount = majorAmountKeys.map(key => object[key]).find(value => value !== undefined && value !== null);
+      if (majorAmount !== undefined) {
+        const parsed = Number(majorAmount);
+        if (Number.isFinite(parsed) && parsed >= 0) paidAmountMinor = Math.round(parsed * 100);
+        break;
+      }
+    }
+  }
+
+  const ticketCountValue = objects
+    .map(object => object.ticketCount ?? object.totalQuantity ?? object.quantity)
+    .find(value => value !== undefined && value !== null);
+  const ticketItems = objects.flatMap(object => Array.isArray(object.tickets) ? object.tickets : []);
+  const ticketCount = Number.isInteger(Number(ticketCountValue)) && Number(ticketCountValue) > 0
+    ? Number(ticketCountValue)
+    : ticketItems.length
+      ? ticketItems.reduce((total, ticket) => total + Math.max(1, Number(ticket?.quantity) || 1), 0)
+      : 1;
+  if (currency !== 'NGN') {
+    return { error: 'Referral commissions are configured for NGN ticket sales only.' };
+  }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !orderRef
+    || !Number.isSafeInteger(paidAmountMinor) || paidAmountMinor <= 0) {
+    return { error: 'Paid ticket event must include a buyer email, unique order reference, and paid amount.' };
+  }
+  return {
+    email,
+    orderRef,
+    currency,
+    paidAmountMinor,
+    commissionMinor: Math.round(paidAmountMinor * 0.05),
+    ticketCount,
+    createdAt: new Date()
+  };
+}
+
+app.post('/api/frontdesk/webhook', async (request, response) => {
   const timestamp = request.get('x-fd-timestamp');
   const signature = request.get('x-fd-signature');
   const timestampNumber = Number(timestamp);
@@ -191,8 +317,64 @@ app.post('/api/frontdesk/webhook', (request, response) => {
   }
 
   const event = request.body || {};
-  console.info('Frontdesk webhook received:', event.type || event.event, event.checkoutRef || event.orderRef || event.attendeeRef || '');
-  return response.status(204).end();
+  try {
+    await connectDatabase();
+    const webhookObjects = getWebhookObjects(event);
+    const webhookState = `${firstString([event], ['type', 'event', 'name'])} ${webhookObjects
+      .map(object => typeof object.status === 'string' ? object.status : '')
+      .join(' ')}`.toLowerCase();
+    if (/refund|cancel/.test(webhookState)) {
+      const orderRef = firstString(webhookObjects, ['orderRef', 'orderId', 'checkoutRef', 'paymentRef', 'reference'])
+        || firstString(webhookObjects.slice(1), ['id'])
+        || firstString([event], ['id']);
+      if (orderRef) {
+        await ticketSales.updateOne({ orderRef }, {
+          $set: { status: 'refunded', refundedAt: new Date() }
+        });
+      }
+      return response.status(204).end();
+    }
+    const sale = normalizePaidTicketEvent(event);
+    if (!sale) return response.status(204).end();
+    if (sale.error) {
+      console.error('Frontdesk paid ticket event rejected:', sale.error);
+      return response.status(400).json({ error: sale.error });
+    }
+
+    const attribution = await referralAttributions.findOne({
+      email: sale.email,
+      status: 'pending',
+      expiresAt: { $gt: new Date() }
+    }, { sort: { createdAt: -1 } });
+    const referral = attribution ? await referrals.findOne({ code: attribution.code }) : null;
+    const referralCode = referral && referral.email !== sale.email ? referral.code : null;
+    try {
+      await ticketSales.insertOne({
+        ...sale,
+        referralCode,
+        status: 'paid',
+        eventName: firstString([event], ['type', 'event', 'name']).slice(0, 100)
+      });
+    } catch (error) {
+      if (error.code !== 11000) throw error;
+      const recordedSale = await ticketSales.findOne({ orderRef: sale.orderRef }, { projection: { email: 1, referralCode: 1 } });
+      if (attribution && recordedSale?.email === sale.email && recordedSale.referralCode) {
+        await referralAttributions.updateOne({ _id: attribution._id }, {
+          $set: { status: 'completed', orderRef: sale.orderRef, completedAt: sale.createdAt }
+        });
+      }
+      return response.status(204).end();
+    }
+    if (attribution) {
+      await referralAttributions.updateOne({ _id: attribution._id }, {
+        $set: { status: 'completed', orderRef: sale.orderRef, completedAt: sale.createdAt }
+      });
+    }
+    return response.status(204).end();
+  } catch (error) {
+    console.error('Frontdesk webhook processing failed:', error.message);
+    return response.status(503).json({ error: 'Unable to record ticket purchase.' });
+  }
 });
 
 app.get('/api/tickets/event', async (request, response) => {
@@ -227,6 +409,9 @@ app.post('/api/tickets/checkout', async (request, response) => {
 
   const { tickets, contact, promoCode } = request.body || {};
   const normalizedPromoCode = typeof promoCode === 'string' ? promoCode.trim().toUpperCase() : '';
+  const requestedReferralCode = typeof request.body?.referralCode === 'string'
+    ? request.body.referralCode.trim().toLowerCase()
+    : '';
   const requestedTickets = Array.isArray(tickets) ? tickets : [];
   const normalizedTickets = requestedTickets.map(ticket => ({
     ticketTypeRef: ticket?.ticketTypeRef,
@@ -246,6 +431,36 @@ app.post('/api/tickets/checkout', async (request, response) => {
     if (promo.error) return response.status(promo.status).json({ error: promo.error });
   }
 
+  let referral = null;
+  if (/^[\da-f]{12}$/.test(requestedReferralCode)) {
+    try {
+      await connectDatabase();
+      referral = await referrals.findOne({ code: requestedReferralCode });
+      if (referral?.email === contact.email.trim().toLowerCase()) referral = null;
+    } catch (error) {
+      console.error('Referral attribution lookup failed:', error.message);
+      return response.status(503).json({ error: 'Referral service unavailable. Please try again.' });
+    }
+  }
+
+  let attributionId;
+  if (referral) {
+    attributionId = crypto.randomUUID();
+    try {
+      await referralAttributions.insertOne({
+        attributionId,
+        code: referral.code,
+        email: contact.email.trim().toLowerCase(),
+        status: 'pending',
+        createdAt: new Date(),
+        expiresAt: new Date(Date.now() + referralAttributionWindowMs)
+      });
+    } catch (error) {
+      console.error('Referral attribution save failed:', error.message);
+      return response.status(503).json({ error: 'Unable to save referral attribution. Please try again.' });
+    }
+  }
+
   try {
     const checkout = await frontdeskRequest(`/events/${encodeURIComponent(frontdeskEventSlug)}/checkout`, {
       method: 'POST',
@@ -261,8 +476,20 @@ app.post('/api/tickets/checkout', async (request, response) => {
         returnUrl: `${request.protocol}://${request.get('host')}/?tickets=complete`
       })
     });
+    if (attributionId) {
+      await referralAttributions.updateOne({ attributionId }, {
+        $set: {
+          checkoutRef: typeof checkout.checkoutRef === 'string' ? checkout.checkoutRef : null,
+          checkoutOpenedAt: new Date()
+        }
+      });
+    }
     return response.json({ hostedUrl: checkout.hostedUrl });
   } catch (error) {
+    if (attributionId) {
+      await referralAttributions.updateOne({ attributionId }, { $set: { status: 'failed' } })
+        .catch(updateError => console.error('Referral attribution update failed:', updateError.message));
+    }
     console.error('Frontdesk checkout failed:', error.message);
     return response.status(error.status || 502).json({ error: error.body?.error?.message || 'Unable to open ticket checkout.' });
   }
@@ -271,6 +498,238 @@ app.post('/api/tickets/checkout', async (request, response) => {
 app.use('/api', (request, response, next) => {
   if (request.path === '/frontdesk/webhook') return next();
   return ensureDatabase(request, response, next);
+});
+
+function referralCodeFromInput(value) {
+  if (typeof value !== 'string' || value.trim().length > 500) return null;
+  const input = value.trim();
+  if (/^[\da-f]{12}$/i.test(input)) return input.toLowerCase();
+  try {
+    const url = new URL(input, 'https://onchainfestival.org');
+    const code = url.searchParams.get('ref');
+    return typeof code === 'string' && /^[\da-f]{12}$/i.test(code) ? code.toLowerCase() : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+async function getReferralStats(code) {
+  const referral = await referrals.findOne({ code });
+  if (!referral) return null;
+  const [invites, sales, claims] = await Promise.all([
+    referralVisits.countDocuments({ code }),
+    ticketSales.aggregate([
+      { $match: { referralCode: code, status: 'paid' } },
+      {
+        $group: {
+          _id: null,
+          buyers: { $addToSet: '$email' },
+          tickets: { $sum: '$ticketCount' },
+          paidAmountMinor: { $sum: '$paidAmountMinor' },
+          commissionMinor: { $sum: '$commissionMinor' }
+        }
+      }
+    ]).toArray(),
+    referralClaims.aggregate([
+      { $match: { code, status: { $in: ['pending', 'paid'] } } },
+      { $group: { _id: null, reservedMinor: { $sum: '$amountMinor' } } }
+    ]).toArray()
+  ]);
+  const totals = sales[0] || {};
+  const reservedMinor = claims[0]?.reservedMinor || 0;
+  const claimOpensAt = Number.isFinite(referralClaimOpensAt.getTime()) ? referralClaimOpensAt : null;
+  return {
+    code,
+    invites,
+    buyers: totals.buyers?.length || 0,
+    tickets: totals.tickets || 0,
+    paidAmountMinor: totals.paidAmountMinor || 0,
+    earnedMinor: totals.commissionMinor || 0,
+    availableMinor: Math.max(0, (totals.commissionMinor || 0) - reservedMinor),
+    currency: 'NGN',
+    claimOpensAt: claimOpensAt?.toISOString() || null,
+    canClaim: Boolean(claimOpensAt && Date.now() >= claimOpensAt.getTime()),
+    pendingClaim: await referralClaims.countDocuments({ code, status: 'pending' }) > 0
+  };
+}
+
+app.post('/api/referrals/visit', rateLimit, async (request, response) => {
+  const { code, visitorId } = request.body || {};
+  if (typeof code !== 'string' || !/^[\da-f]{12}$/i.test(code)
+    || typeof visitorId !== 'string' || visitorId.length < 8 || visitorId.length > 80) {
+    return response.status(400).json({ error: 'Invalid referral visit.' });
+  }
+  try {
+    const referralCode = code.toLowerCase();
+    if (!await referrals.findOne({ code: referralCode }, { projection: { _id: 1 } })) {
+      return response.status(404).json({ error: 'Referral link not found.' });
+    }
+    await referralVisits.updateOne({ code: referralCode, visitorId }, {
+      $setOnInsert: { code: referralCode, visitorId, createdAt: new Date() }
+    }, { upsert: true });
+    return response.status(204).end();
+  } catch (error) {
+    console.error('Referral visit tracking failed:', error.message);
+    return response.status(503).json({ error: 'Unable to record referral visit.' });
+  }
+});
+
+app.post('/api/referrals', rateLimit, async (request, response) => {
+  const email = typeof request.body?.email === 'string' ? request.body.email.trim().toLowerCase() : '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
+    return response.status(400).json({ error: 'Enter a valid email address.' });
+  }
+  try {
+    const existing = await referrals.findOne({ email });
+    if (existing) return response.json({ code: existing.code });
+    const referral = { email, code: crypto.randomBytes(6).toString('hex'), createdAt: new Date() };
+    try {
+      await referrals.insertOne(referral);
+    } catch (error) {
+      if (error.code !== 11000) throw error;
+      const createdByAnotherRequest = await referrals.findOne({ email }, { projection: { code: 1 } });
+      if (createdByAnotherRequest) return response.json({ code: createdByAnotherRequest.code });
+      throw error;
+    }
+    return response.status(201).json({ code: referral.code });
+  } catch (error) {
+    console.error('Referral link creation failed:', error.message);
+    return response.status(503).json({ error: 'Unable to create a referral link.' });
+  }
+});
+
+app.get('/api/referrals/lookup', rateLimit, async (request, response) => {
+  const code = referralCodeFromInput(request.query.link);
+  if (!code) return response.status(400).json({ error: 'Enter a valid referral link or code.' });
+  try {
+    const stats = await getReferralStats(code);
+    if (!stats) return response.status(404).json({ error: 'Referral link not found.' });
+    return response.json({ stats });
+  } catch (error) {
+    console.error('Referral stats read failed:', error.message);
+    return response.status(503).json({ error: 'Referral stats unavailable.' });
+  }
+});
+
+app.post('/api/referrals/claims', rateLimit, async (request, response) => {
+  const code = referralCodeFromInput(request.body?.link);
+  const email = typeof request.body?.email === 'string' ? request.body.email.trim().toLowerCase() : '';
+  const payoutDetails = typeof request.body?.payoutDetails === 'string' ? request.body.payoutDetails.trim() : '';
+  if (!code || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200
+    || payoutDetails.length < 8 || payoutDetails.length > 500) {
+    return response.status(400).json({ error: 'Enter your purchase email and valid payout details.' });
+  }
+  if (!Number.isFinite(referralClaimOpensAt.getTime())) {
+    return response.status(503).json({ error: 'Referral claim date is not configured correctly.' });
+  }
+  if (Date.now() < referralClaimOpensAt.getTime()) {
+    return response.status(403).json({ error: `Referral earnings can be claimed from ${referralClaimOpensAt.toISOString()}.` });
+  }
+  try {
+    const referral = await referrals.findOne({ code, email });
+    if (!referral) return response.status(403).json({ error: 'This email does not own that referral link.' });
+    const stats = await getReferralStats(code);
+    if (!stats || stats.availableMinor <= 0) {
+      return response.status(400).json({ error: 'There are no unclaimed referral earnings available.' });
+    }
+    const claim = {
+      claimId: crypto.randomUUID(),
+      code,
+      email,
+      amountMinor: stats.availableMinor,
+      currency: stats.currency,
+      payoutDetails,
+      status: 'pending',
+      activeClaim: true,
+      createdAt: new Date()
+    };
+    await referralClaims.insertOne(claim);
+    return response.status(201).json({
+      amountMinor: claim.amountMinor,
+      currency: claim.currency,
+      status: claim.status
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      return response.status(409).json({ error: 'A claim for this referral link is already awaiting review.' });
+    }
+    console.error('Referral claim request failed:', error.message);
+    return response.status(503).json({ error: 'Unable to submit your claim request.' });
+  }
+});
+
+app.get('/api/stats/referrals', async (request, response) => {
+  if (!hasValidStatsToken(request)) {
+    return response.status(401).json({ error: 'Unauthorized' });
+  }
+  try {
+    const [accounts, visitCounts, salesTotals, claims] = await Promise.all([
+      referrals.find({}, {
+        projection: { _id: 0, email: 1, code: 1, createdAt: 1 }
+      }).sort({ createdAt: -1 }).limit(1000).toArray(),
+      referralVisits.aggregate([
+        { $group: { _id: '$code', invites: { $sum: 1 } } }
+      ]).toArray(),
+      ticketSales.aggregate([
+        { $match: { referralCode: { $type: 'string' }, status: 'paid' } },
+        {
+          $group: {
+            _id: '$referralCode',
+            buyers: { $addToSet: '$email' },
+            tickets: { $sum: '$ticketCount' },
+            earnedMinor: { $sum: '$commissionMinor' }
+          }
+        }
+      ]).toArray(),
+      referralClaims.find({}, {
+        projection: { _id: 0, claimId: 1, code: 1, email: 1, amountMinor: 1, currency: 1, payoutDetails: 1, status: 1, createdAt: 1 }
+      }).sort({ createdAt: -1 }).limit(500).toArray()
+    ]);
+    const visitsByCode = new Map(visitCounts.map(item => [item._id, item.invites]));
+    const salesByCode = new Map(salesTotals.map(item => [item._id, item]));
+    return response.json({
+      referrals: accounts.map(account => {
+        const totals = salesByCode.get(account.code);
+        return {
+          email: account.email,
+          code: account.code,
+          createdAt: account.createdAt,
+          invites: visitsByCode.get(account.code) || 0,
+          buyers: totals?.buyers.length || 0,
+          tickets: totals?.tickets || 0,
+          earnedMinor: totals?.earnedMinor || 0
+        };
+      }),
+      claims
+    });
+  } catch (error) {
+    console.error('Referral admin stats read failed:', error.message);
+    return response.status(503).json({ error: 'Referral admin stats unavailable.' });
+  }
+});
+
+app.patch('/api/stats/referrals/claims/:claimId', async (request, response) => {
+  if (!hasValidStatsToken(request)) {
+    return response.status(401).json({ error: 'Unauthorized' });
+  }
+  const { status } = request.body || {};
+  if (!['paid', 'rejected'].includes(status)) {
+    return response.status(400).json({ error: 'Claim status must be paid or rejected.' });
+  }
+  try {
+    const result = await referralClaims.updateOne({
+      claimId: request.params.claimId,
+      status: 'pending',
+      activeClaim: true
+    }, {
+      $set: { status, activeClaim: false, reviewedAt: new Date() }
+    });
+    if (!result.modifiedCount) return response.status(404).json({ error: 'Pending referral claim not found.' });
+    return response.json({ status });
+  } catch (error) {
+    console.error('Referral claim update failed:', error.message);
+    return response.status(503).json({ error: 'Unable to update referral claim.' });
+  }
 });
 
 app.post('/api/ticket-contacts', rateLimit, async (request, response) => {
@@ -532,7 +991,7 @@ app.use(express.static(staticRoot, {
 }));
 
 async function start() {
-  await initializeDatabase();
+  await connectDatabase();
   app.listen(port, () => console.log(`Onchain Festival running on http://localhost:${port}`));
 }
 

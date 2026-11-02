@@ -42,6 +42,27 @@
 
   track('page_view');
 
+  const referralCode = new URLSearchParams(window.location.search).get('ref');
+  if (typeof referralCode === 'string' && /^[\da-f]{12}$/i.test(referralCode)) {
+    try {
+      localStorage.setItem('onchain-festival-referral', JSON.stringify({
+        code: referralCode.toLowerCase(),
+        expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000
+      }));
+    } catch (error) {
+      // Referral attribution still works for this page view even when storage is disabled.
+    }
+
+    const visitorId = getVisitorId() || crypto.randomUUID();
+    fetch('/api/referrals/visit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: referralCode.toLowerCase(), visitorId }),
+      keepalive: true,
+      credentials: 'same-origin'
+    }).catch(() => {});
+  }
+
   document.addEventListener('click', function (event) {
     const button = event.target.closest('.frontdesk-cta-button');
     if (!button) return;
