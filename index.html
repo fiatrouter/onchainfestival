@@ -1267,7 +1267,7 @@
       const price = ticket?.priceMinor ?? ticket?.prices?.find(item => item.currency === 'NGN')?.amountMinor;
       if (!Number.isFinite(price)) return 0;
       const ticketName = getTicketText(ticket?.name || ticket?.label, '').trim().toLowerCase();
-      return ['general access', 'vip cocktail'].includes(ticketName) ? price * 2 : price;
+      return ['general access', 'vip cocktail'].includes(ticketName) ? price : price;
     }
 
     function formatNaira(amountMinor) {
