@@ -110,6 +110,12 @@
     .ticket-cart { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: 1rem 0; border-top: 1px solid rgba(255,255,255,.15); border-bottom: 1px solid rgba(255,255,255,.15); }
     .ticket-cart span { display: block; color: rgba(255,255,255,.5); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
     .ticket-cart strong { display: block; margin-top: .2rem; color: #fff9ed; font-size: .9rem; }
+    .ticket-cart-prices { display: grid; flex: 1; gap: .3rem; max-width: 260px; margin: 0; }
+    .ticket-cart-prices div { display: flex; justify-content: space-between; gap: 1rem; }
+    .ticket-cart-prices dt { color: rgba(255,255,255,.5); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
+    .ticket-cart-prices dd { margin: 0; color: #fff9ed; font-size: .82rem; font-weight: 700; text-align: right; }
+    .ticket-cart-prices .ticket-cart-total { margin-top: .3rem; padding-top: .3rem; border-top: 1px solid rgba(255,255,255,.15); }
+    .ticket-cart-prices .ticket-cart-total dd { color: var(--gold-bright); }
     .ticket-section-label { margin-bottom: .7rem; color: rgba(255,255,255,.58); font-size: .67rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
     .ticket-form label { display: grid; gap: .45rem; color: rgba(255,255,255,.58); font-size: .67rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
     .ticket-form label span { color: rgba(255,255,255,.38); font-weight: 400; letter-spacing: .04em; text-transform: none; }
@@ -895,7 +901,14 @@
         <section class="ticket-view" id="ticket-step-view">
           <p class="ticket-section-label">Choose tickets</p>
           <div class="ticket-options" id="ticket-options"><p class="ticket-form-status">Loading live ticket options...</p></div>
-          <div class="ticket-cart" aria-live="polite"><div><span>Admissions</span><strong id="ticket-cart-count">0 tickets</strong></div><div><span>Subtotal</span><strong id="ticket-cart-subtotal">NGN 0</strong></div></div>
+          <div class="ticket-cart" aria-live="polite">
+            <div><span>Admissions</span><strong id="ticket-cart-count">0 tickets</strong></div>
+            <dl class="ticket-cart-prices">
+              <div><dt>Subtotal</dt><dd id="ticket-cart-subtotal">NGN 0</dd></div>
+              <div id="ticket-cart-discount-row" hidden><dt>Discount</dt><dd id="ticket-cart-discount"></dd></div>
+              <div class="ticket-cart-total"><dt>Total</dt><dd id="ticket-cart-total">NGN 0</dd></div>
+            </dl>
+          </div>
           <p class="ticket-form-status" id="ticket-selection-status" role="status"></p>
           <div class="ticket-actions"><button class="btn btn-ghost" id="ticket-cancel-selection" type="button">Cancel</button><button class="btn btn-gold" id="ticket-to-details" type="button">Next</button></div>
         </section>
@@ -1354,7 +1367,9 @@
 
     function getTicketPriceMinor(ticket) {
       const price = ticket?.priceMinor ?? ticket?.prices?.find(item => item.currency === 'NGN')?.amountMinor;
-      return Number.isFinite(price) ? price : 0;
+      if (!Number.isFinite(price)) return 0;
+      const ticketName = getTicketText(ticket?.name || ticket?.label, '').trim().toLowerCase();
+      return ['general access', 'vip cocktail'].includes(ticketName) ? price * 2 : price;
     }
 
     function formatNaira(amountMinor) {
@@ -1617,6 +1632,9 @@
       const count = getTotalQuantity();
       document.getElementById('ticket-cart-count').textContent = `${count} ${count === 1 ? 'ticket' : 'tickets'}`;
       document.getElementById('ticket-cart-subtotal').textContent = formatNaira(subtotal);
+      document.getElementById('ticket-cart-discount-row').hidden = !appliedPromo;
+      document.getElementById('ticket-cart-discount').textContent = `-${formatNaira(discount)}`;
+      document.getElementById('ticket-cart-total').textContent = formatNaira(subtotal - discount);
       document.getElementById('summary-subtotal').textContent = formatNaira(subtotal);
       document.getElementById('summary-discount-row').hidden = !appliedPromo;
       document.getElementById('summary-discount').textContent = `-${formatNaira(discount)}`;
