@@ -779,11 +779,11 @@ app.post('/api/ticket-contacts', rateLimit, async (request, response) => {
     },
     $setOnInsert: {
       flowId,
-      createdAt: new Date(),
-      checkoutOpened: false
+      createdAt: new Date()
     }
   };
   if (checkoutOpened) update.$set.checkoutOpened = true;
+  else update.$setOnInsert.checkoutOpened = false;
 
   try {
     await ticketContacts.updateOne({ flowId }, update, { upsert: true });
