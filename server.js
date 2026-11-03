@@ -15,40 +15,8 @@ const frontdeskEventSlug = process.env.FRONTDESK_EVENT_SLUG;
 const frontdeskWebhookSecret = process.env.FRONTDESK_WEBHOOK_SECRET;
 const frontdeskBaseUrl = 'https://api.frontdesk.africa/v1/store';
 const staticRoot = __dirname;
-const ticketSaleDeadline = new Date('2026-11-11T00:00:00+01:00').getTime();
 const referralClaimOpensAt = new Date(process.env.REFERRAL_CLAIM_OPENS_AT || '2026-12-07T00:00:00+01:00');
 const referralAttributionWindowMs = 30 * 24 * 60 * 60 * 1000;
-
-function parseTicketPromos() {
-  const promoMap = new Map();
-
-  const addPromo = (code, percent) => {
-    const normalizedCode = typeof code === 'string' ? code.trim().toUpperCase() : '';
-    const parsedPercent = Number(percent);
-    if (!normalizedCode || !Number.isFinite(parsedPercent) || parsedPercent <= 0 || parsedPercent > 100) {
-      return;
-    }
-    promoMap.set(normalizedCode, parsedPercent);
-  };
-
-  addPromo(process.env.TICKET_PROMO_CODE || 'SLOWCO', process.env.TICKET_PROMO_DISCOUNT_PERCENT || 10);
-
-  const extraPromos = (process.env.TICKET_PROMO_CODES || '').trim();
-  if (extraPromos) {
-    extraPromos.split(/[;,]/).forEach(rawEntry => {
-      const entry = rawEntry.trim();
-      if (!entry) return;
-      const [rawCode, rawPercent] = entry.includes('=') ? entry.split('=') : entry.includes(':') ? entry.split(':') : [entry, '10'];
-      addPromo(rawCode, rawPercent || 10);
-    });
-  }
-
-  addPromo('W3BRAVE', 10);
-  addPromo('OFFDUTY50', 50);
-  return [...promoMap.entries()].sort(([left], [right]) => left.localeCompare(right));
-}
-
-const validTicketPromos = parseTicketPromos();
 
 if (!mongoUri) {
   throw new Error('MONGODB_URI is required');
@@ -161,28 +129,6 @@ function requireFrontdeskConfiguration(response) {
     return false;
   }
   return true;
-}
-
-function resolveTicketPromo(code) {
-  const normalizedCode = typeof code === 'string' ? code.trim().toUpperCase() : '';
-  if (!normalizedCode) {
-    return { error: 'That promo code is not valid.', status: 400 };
-  }
-
-  const promo = validTicketPromos.find(([promoCode]) => promoCode === normalizedCode);
-  if (!promo) {
-    return { error: 'That promo code is not valid.', status: 400 };
-  }
-  if (normalizedCode === 'OFFDUTY50' && Date.now() >= ticketSaleDeadline) {
-    return { error: 'The 50% ticket offer ended on November 10, 2026.', status: 400 };
-  }
-
-  const discountPercent = Number(promo[1]);
-  if (!Number.isFinite(discountPercent) || discountPercent <= 0 || discountPercent > 100) {
-    return { error: 'Promo code discount is not configured correctly.', status: 503 };
-  }
-
-  return { code: normalizedCode, discountPercent };
 }
 
 async function frontdeskRequest(url, options = {}) {
@@ -398,17 +344,10 @@ app.get('/api/tickets/event', async (request, response) => {
   }
 });
 
-app.post('/api/tickets/promo', (request, response) => {
-  const promo = resolveTicketPromo(request.body?.promoCode);
-  if (promo.error) return response.status(promo.status).json({ error: promo.error });
-  return response.json({ code: promo.code, discountPercent: promo.discountPercent });
-});
-
 app.post('/api/tickets/checkout', async (request, response) => {
   if (!requireFrontdeskConfiguration(response)) return;
 
-  const { tickets, contact, promoCode } = request.body || {};
-  const normalizedPromoCode = typeof promoCode === 'string' ? promoCode.trim().toUpperCase() : '';
+  const { tickets, contact } = request.body || {};
   const requestedReferralCode = typeof request.body?.referralCode === 'string'
     ? request.body.referralCode.trim().toLowerCase()
     : '';
@@ -426,11 +365,6 @@ app.post('/api/tickets/checkout', async (request, response) => {
   if (!contact || typeof contact.name !== 'string' || !contact.name.trim() || typeof contact.email !== 'string' || !contact.email.includes('@')) {
     return response.status(400).json({ error: 'Enter your name and a valid email address.' });
   }
-  if (normalizedPromoCode) {
-    const promo = resolveTicketPromo(normalizedPromoCode);
-    if (promo.error) return response.status(promo.status).json({ error: promo.error });
-  }
-
   let referral = null;
   if (/^[\da-f]{12}$/.test(requestedReferralCode)) {
     try {
@@ -467,7 +401,6 @@ app.post('/api/tickets/checkout', async (request, response) => {
       headers: { 'Idempotency-Key': crypto.randomUUID() },
       body: JSON.stringify({
         tickets: normalizedTickets,
-        ...(normalizedPromoCode ? { discountCode: normalizedPromoCode } : {}),
         contact: {
           name: contact.name.trim().slice(0, 120),
           email: contact.email.trim().slice(0, 200),
