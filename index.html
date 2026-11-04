@@ -13,7 +13,7 @@
       history.replaceState(history.state, '', `${window.location.pathname}${window.location.search}`);
     }
   </script>
-  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon-32.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
@@ -208,7 +208,7 @@
     .rave-gate[hidden] { display: none; }
     .rave-gate::before { content: ''; position: absolute; inset: 0; opacity: .3; background: linear-gradient(rgba(240,198,92,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(240,198,92,.18) 1px, transparent 1px); background-size: 42px 42px; mask-image: radial-gradient(ellipse at center, black, transparent 78%); }
     .rave-gate::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.48)), radial-gradient(circle at center, transparent 12%, rgba(0,0,0,.5) 78%); pointer-events: none; }
-    .rave-gate-art { position: absolute; inset: 5% 8%; z-index: 1; background: url('https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/thegate.png') center / contain no-repeat; filter: drop-shadow(0 0 20px rgba(240,198,92,.14)); mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0,0,0,.86) 66%, transparent 92%); transform: translate(calc(var(--cursor-x, 0) * 10px), calc(var(--cursor-y, 0) * 10px)); transition: transform .18s ease-out; pointer-events: none; }
+    .rave-gate-art { position: absolute; inset: 5% 8%; z-index: 1; background: url('https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1000/v1791368088/thegate.png') center / contain no-repeat; filter: drop-shadow(0 0 20px rgba(240,198,92,.14)); mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0,0,0,.86) 66%, transparent 92%); transform: translate(calc(var(--cursor-x, 0) * 10px), calc(var(--cursor-y, 0) * 10px)); transition: transform .18s ease-out; pointer-events: none; }
     .rave-gate-confetti { --strip-size: clamp(5rem, 10vw, 9rem); position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
     .rave-gate-confetti img { position: absolute; width: var(--strip-size); height: auto; opacity: .86; filter: drop-shadow(0 4px 10px rgba(0,0,0,.55)); animation: gate-strip-float var(--float-duration, 7s) ease-in-out var(--float-delay, 0s) infinite alternate; }
     .rave-gate-confetti img:nth-child(1) { top: 13%; left: 12%; --tilt: -18deg; --float-duration: 6.5s; }
@@ -300,7 +300,7 @@
     .off-duty-confetti span:nth-child(18) { top: 88%; left: 72%; --drift-x: 8px; --drift-y: -8px; --tilt: -13deg; }
 
     .audience-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 5rem; align-items: center; }
-    .audience-art { min-height: 520px; position: relative; background: url('https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_600/lan_107.jpg') center / cover; filter: saturate(.75) contrast(1.08); -webkit-mask-image: radial-gradient(ellipse at center, #000 54%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 54%, transparent 100%); }
+    .audience-art { min-height: 520px; position: relative; background: #111 center / cover no-repeat; filter: saturate(.75) contrast(1.08); -webkit-mask-image: radial-gradient(ellipse at center, #000 54%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 54%, transparent 100%); }
     .audience-art::before { content: ''; position: absolute; inset: 0; background: linear-gradient(140deg, rgba(200,150,42,.6), transparent 38%), linear-gradient(0deg, rgba(8,8,8,.78), transparent 55%); mix-blend-mode: multiply; }
     .audience-art::after { content: 'THE ROOM'; position: absolute; right: -2.8rem; bottom: 2rem; color: var(--gold); font-size: .8rem; font-weight: 700; letter-spacing: .24em; transform: rotate(-90deg); }
     .audience-copy h2 { color: var(--ink); }
@@ -406,12 +406,6 @@
     .experience::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,8,.12) 0%, rgba(8,8,8,.8) 72%, rgba(8,8,8,.96) 100%); transition: transform .6s ease, filter .6s ease; }
     .experience:hover::before { transform: scale(1.08); filter: brightness(.9); }
     .experience > * { position: relative; z-index: 1; }
-    .experience:nth-child(1) { background-image: url('https://res.cloudinary.com/w4sapiim/image/upload/v1789415445/mainstage.png'); }
-    .experience:nth-child(2) { background-image: url('https://res.cloudinary.com/w4sapiim/image/upload/v1789405058/lisk.jpg'); }
-    .experience:nth-child(3) { background-image: url('https://res.cloudinary.com/w4sapiim/image/upload/v1789415446/productdrop.png'); }
-    .experience:nth-child(4) { background-image: url('https://res.cloudinary.com/w4sapiim/image/upload/v1789404435/elik.jpg'); }
-    .experience:nth-child(5) { background-image: url('https://res.cloudinary.com/w4sapiim/image/upload/v1789668370/gamers.jpg'); }
-    .experience:nth-child(6) { background-image: url('https://res.cloudinary.com/w4sapiim/image/upload/v1789405058/audi1.jpg'); }
     .experience-num { color: var(--gold); font-size: .72rem; letter-spacing: .16em; }
     .experience h3 { margin: .7rem 0 .35rem; font-size: 1.25rem; }
     .experience p { color: var(--muted); font-size: .85rem; }
@@ -564,14 +558,14 @@
   <section class="rave-gate" id="rave-gate" role="dialog" aria-modal="true" aria-labelledby="rave-gate-title">
     <div class="rave-gate-art" aria-hidden="true"></div>
     <div class="rave-gate-confetti" aria-hidden="true">
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip1.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip2.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip1.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip2.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip1.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip2.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip1.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip2.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_400/v1791368088/strip1.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_400/v1791368088/strip2.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_400/v1791368088/strip1.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_400/v1791368088/strip2.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_400/v1791368088/strip1.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_400/v1791368088/strip2.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_400/v1791368088/strip1.png" alt="" />
+      <img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_400/v1791368088/strip2.png" alt="" />
     </div>
     <div class="rave-gate-graffiti" aria-hidden="true"><span>ALL // WHITE</span><span>PAAAAARTY</span><span>2 NYTZ</span></div>
     <div class="rave-gate-panel">
@@ -582,8 +576,8 @@
       <div class="rave-gate-meta"><span>Music on</span><span aria-hidden="true">/</span><span>Stay off-duty</span></div>
     </div>
   </section>
-  <audio id="rave-audio" loop autoplay preload="metadata">
-    <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/mWQc996VFTCrKBAUXTALYquul4ih93QHzsTDNqlO.mp3" type="audio/mpeg" />
+  <audio id="rave-audio" loop preload="none">
+    <source data-src="audio/rave.mp3" type="audio/mpeg" />
   </audio>
   <div class="audio-dock" aria-label="Rave music controls">
     <span class="audio-dock-speaker" aria-hidden="true">&#128266;</span>
@@ -591,7 +585,7 @@
   </div>
   <nav id="nav">
     <div class="container nav-inner">
-      <a href="#top" class="brand"><span class="brand-mark"><img src="icon.png" alt="Onchain Festival" /></span> Onchain Festival</a>
+      <a href="#top" class="brand"><span class="brand-mark"><img src="icon-180.webp" alt="Onchain Festival" /></span> Onchain Festival</a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#experience">The vibe</a></li>
         <li><a href="#programme">Programme</a></li>
@@ -608,8 +602,8 @@
 
   <main id="top">
     <section class="hero">
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-        <source src="https://www.pexels.com/download/video/2022396/" type="video/mp4" />
+      <video class="hero-video" autoplay muted loop playsinline preload="none" poster="videos/hero-poster.webp" aria-hidden="true">
+        <source data-src="videos/hero-video-720p.mp4" type="video/mp4" />
       </video>
       <div class="container hero-content">
         <div class="hero-kicker"><span class="live-dot"></span> Lagos / Now December 9, 2026</div>
@@ -617,8 +611,8 @@
         <!-- put this text under the title: Africa's First Ever Tech Culture Rave -->
         <p class="hero-subtitle">Africa's First Ever Tech Rave</p>
         <div class="hero-actions">
-          <a class="btn btn-gold frontdesk-cta-button">Secure a Spot <img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" /></a>
-          <a class="btn btn-ghost" href="sponsorship_prospectus.pdf" target="_blank" rel="noopener">Sponsor Deck<img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" /></a>
+          <a class="btn btn-gold frontdesk-cta-button">Secure a Spot <img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" /></a>
+          <a class="btn btn-ghost" href="sponsorship_prospectus.pdf" target="_blank" rel="noopener">Sponsor Deck<img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" /></a>
           <a class="btn btn-ghost" href="#experience">The experience</a>
           <a class="btn btn-ghost" href="#inspo">Dress Inspo</a>
         </div>
@@ -649,12 +643,12 @@
           </div>
         </div>
         <div class="experiences">
-          <article class="experience reveal"><span class="experience-num">01 / 06</span><h3>Main stage moments</h3><p>Music, voices and the moments the crowd will record.</p></article>
-          <article class="experience reveal"><span class="experience-num">02 / 06</span><h3>Exhibition lounge</h3><p>A branded environment people actually want to explore.</p></article>
-          <article class="experience reveal"><span class="experience-num">03 / 06</span><h3>Sunset product drop</h3><p>The Day 2 moment made for the camera roll.</p></article>
-          <article class="experience reveal"><span class="experience-num">04 / 06</span><h3>VIP cocktail tables</h3><p>Premium access, bottle service and closer proximity.</p><a class="btn btn-gold tier-ticket frontdesk-cta-button">Tickets <img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" /></a></article>
-          <article class="experience reveal"><span class="experience-num">05 / 06</span><h3>Games and art</h3><p>Playable, shareable spaces with real dwell time.</p></article>
-          <article class="experience reveal"><span class="experience-num">06 / 06</span><h3>UGC all weekend</h3><p>Content capture rights that keep moving after Sunday.</p></article>
+          <article class="experience reveal" data-background-image="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1200/v1789415445/mainstage.png"><span class="experience-num">01 / 06</span><h3>Main stage moments</h3><p>Music, voices and the moments the crowd will record.</p></article>
+          <article class="experience reveal" data-background-image="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1200/v1789405058/lisk.jpg"><span class="experience-num">02 / 06</span><h3>Exhibition lounge</h3><p>A branded environment people actually want to explore.</p></article>
+          <article class="experience reveal" data-background-image="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1200/v1789415446/productdrop.png"><span class="experience-num">03 / 06</span><h3>Sunset product drop</h3><p>The Day 2 moment made for the camera roll.</p></article>
+          <article class="experience reveal" data-background-image="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1200/v1789404435/elik.jpg"><span class="experience-num">04 / 06</span><h3>VIP cocktail tables</h3><p>Premium access, bottle service and closer proximity.</p><a class="btn btn-gold tier-ticket frontdesk-cta-button">Tickets <img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" /></a></article>
+          <article class="experience reveal" data-background-image="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1200/v1789668370/gamers.jpg"><span class="experience-num">05 / 06</span><h3>Games and art</h3><p>Playable, shareable spaces with real dwell time.</p></article>
+          <article class="experience reveal" data-background-image="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1200/v1789405058/audi1.jpg"><span class="experience-num">06 / 06</span><h3>UGC all weekend</h3><p>Content capture rights that keep moving after Sunday.</p></article>
         </div>
       </div>
     </section>
@@ -757,7 +751,7 @@
             </tbody>
           </table>
         </div>
-        <div style="text-align:center;margin-top:2.5rem" class="reveal"><a class="btn btn-gold frontdesk-cta-button">Get tickets / reserve a table <img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" /></a></div>
+        <div style="text-align:center;margin-top:2.5rem" class="reveal"><a class="btn btn-gold frontdesk-cta-button">Get tickets / reserve a table <img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" /></a></div>
       </div>
     </section>
 
@@ -818,7 +812,7 @@
       <div class="container">
         <div class="section-header gallery-header reveal"><div class="eyebrow">2025 edition / Lagos</div><div class="gold-rule"></div><h2 class="display display-lg">They said it could not be done.</h2><p>Then October, 2025 happened. A look back at the people, rooms and energy that set the pace for Off-Duty 2026.</p></div>
         <div class="gallery-grid reveal">
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789668172/gugua.jpg" alt="Guests exploring the 2025 exhibition" loading="lazy" decoding="async" /><figcaption>Find your people</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789668172/gugua.jpg" alt="Guests exploring the 2025 exhibition" loading="lazy" decoding="async" /><figcaption>Find your people</figcaption></figure>
           <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_600/lan_0005.JPEG" alt="Guests connecting at the 2025 event" loading="lazy" decoding="async" /><figcaption>Make the room</figcaption></figure>
           <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_600/lan_104.jpg" alt="Live moment at the 2025 event" loading="lazy" decoding="async" /><figcaption>Stay in the moment</figcaption></figure>
           <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_600/lan_105.jpg" alt="Guests enjoying the 2025 event" loading="lazy" decoding="async" /><figcaption>Bring the energy</figcaption></figure>
@@ -829,22 +823,22 @@
           <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_600/lan_9830.JPEG" alt="Guests at the 2025 event" loading="lazy" decoding="async" /><figcaption>The room was ready</figcaption></figure>
           <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_600/lan_9998.JPEG" alt="2025 festival crowd" loading="lazy" decoding="async" /><figcaption>Set the pace</figcaption></figure>
           <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_600/lan_SHOW102.jpg" alt="Show moment from the 2025 event" loading="lazy" decoding="async" /><figcaption>Showtime</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1787586488/lan_9995.jpg" alt="Guests at the festival" loading="lazy" decoding="async" /><figcaption>Find your moment</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789404435/elik.jpg" alt="Elik at the festival" loading="lazy" decoding="async" /><figcaption>Bring your people</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1787586598/lan_106.jpg" alt="Live festival moment" loading="lazy" decoding="async" /><figcaption>Move with it</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789405058/lisk.jpg" alt="Lisk at the festival" loading="lazy" decoding="async" /><figcaption>Build the room</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789405058/audi1.jpg" alt="Audi festival activation" loading="lazy" decoding="async" /><figcaption>Make it loud</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789668370/gamers.jpg" alt="Games at the festival" loading="lazy" decoding="async" /><figcaption>Play all weekend</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789668172/gugua.jpg" alt="Guest at the 2025 festival" loading="lazy" decoding="async" /><figcaption>Good energy</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789668172/lady1.jpg" alt="Guest in the 2025 festival crowd" loading="lazy" decoding="async" /><figcaption>Own the moment</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789668172/ericstage.jpg" alt="Eric speaking on stage" loading="lazy" decoding="async" /><figcaption>On stage</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789668706/manspeaking.jpg" alt="Speaker addressing the crowd" loading="lazy" decoding="async" /><figcaption>Lead the room</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789723693/fusayo.jpg" alt="Fusayo at the festival" loading="lazy" decoding="async" /><figcaption>Meet the moment</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789723693/gathering.jpg" alt="Guests gathering at the festival" loading="lazy" decoding="async" /><figcaption>Gather together</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789723693/grouppix.jpg" alt="Friends posing together at the festival" loading="lazy" decoding="async" /><figcaption>Our people</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789723693/apptest.jpg" alt="Festival app experience" loading="lazy" decoding="async" /><figcaption>Built for the room</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789723693/audience.jpg" alt="Audience enjoying the festival" loading="lazy" decoding="async" /><figcaption>Feel the room</figcaption></figure>
-          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1789723693/discuss.jpg" alt="Guests discussing at the festival" loading="lazy" decoding="async" /><figcaption>Make the connection</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1787586488/lan_9995.jpg" alt="Guests at the festival" loading="lazy" decoding="async" /><figcaption>Find your moment</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789404435/elik.jpg" alt="Elik at the festival" loading="lazy" decoding="async" /><figcaption>Bring your people</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1787586598/lan_106.jpg" alt="Live festival moment" loading="lazy" decoding="async" /><figcaption>Move with it</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789405058/lisk.jpg" alt="Lisk at the festival" loading="lazy" decoding="async" /><figcaption>Build the room</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789405058/audi1.jpg" alt="Audi festival activation" loading="lazy" decoding="async" /><figcaption>Make it loud</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789668370/gamers.jpg" alt="Games at the festival" loading="lazy" decoding="async" /><figcaption>Play all weekend</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789668172/gugua.jpg" alt="Guest at the 2025 festival" loading="lazy" decoding="async" /><figcaption>Good energy</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789668172/lady1.jpg" alt="Guest in the 2025 festival crowd" loading="lazy" decoding="async" /><figcaption>Own the moment</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789668172/ericstage.jpg" alt="Eric speaking on stage" loading="lazy" decoding="async" /><figcaption>On stage</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789668706/manspeaking.jpg" alt="Speaker addressing the crowd" loading="lazy" decoding="async" /><figcaption>Lead the room</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789723693/fusayo.jpg" alt="Fusayo at the festival" loading="lazy" decoding="async" /><figcaption>Meet the moment</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789723693/gathering.jpg" alt="Guests gathering at the festival" loading="lazy" decoding="async" /><figcaption>Gather together</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789723693/grouppix.jpg" alt="Friends posing together at the festival" loading="lazy" decoding="async" /><figcaption>Our people</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789723693/apptest.jpg" alt="Festival app experience" loading="lazy" decoding="async" /><figcaption>Built for the room</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789723693/audience.jpg" alt="Audience enjoying the festival" loading="lazy" decoding="async" /><figcaption>Feel the room</figcaption></figure>
+          <figure class="gallery-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1600/v1789723693/discuss.jpg" alt="Guests discussing at the festival" loading="lazy" decoding="async" /><figcaption>Make the connection</figcaption></figure>
         </div>
       </div>
     </section>
@@ -858,10 +852,10 @@
           <p>This is how we want you to show up for OFF-DUTY.</p>
         </div>
         <div class="inspo-grid reveal">
-          <figure class="inspo-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1790007186/inspo1.jpg" alt="Dress code inspiration 1" loading="lazy" decoding="async" /></figure>
-          <figure class="inspo-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1790007186/inspo2.jpg" alt="Dress code inspiration 2" loading="lazy" decoding="async" /></figure>
-          <figure class="inspo-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1790007186/inspo3.jpg" alt="Dress code inspiration 3" loading="lazy" decoding="async" /></figure>
-          <figure class="inspo-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/v1790007186/inspo4.jpg" alt="Dress code inspiration 4" loading="lazy" decoding="async" /></figure>
+          <figure class="inspo-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1200/v1790007186/inspo1.jpg" alt="Dress code inspiration 1" loading="lazy" decoding="async" /></figure>
+          <figure class="inspo-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1200/v1790007186/inspo2.jpg" alt="Dress code inspiration 2" loading="lazy" decoding="async" /></figure>
+          <figure class="inspo-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1200/v1790007186/inspo3.jpg" alt="Dress code inspiration 3" loading="lazy" decoding="async" /></figure>
+          <figure class="inspo-card"><img src="https://res.cloudinary.com/w4sapiim/image/upload/f_auto,q_auto,w_1200/v1790007186/inspo4.jpg" alt="Dress code inspiration 4" loading="lazy" decoding="async" /></figure>
         </div>
       </div>
     </section>
@@ -885,26 +879,26 @@
           </div>
           <div class="partner-logos" aria-label="Partners">
             <div class="partner-logo-track">
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/guiness.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/monster.jpg" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/boat.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/gidihouse.jpeg" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/palour.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/tradepal.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/eko.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/amapianodistrict.jpg" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/chekril.jpeg" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/slowco.jpeg" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="partners/guiness.png" alt="Guiness, 2026 partner" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="partners/monster.jpg" alt="Monster, 2026 partner" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="partners/boat.png" alt="Boat, 2026 partner" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="partners/gidihouse.jpeg" alt="Gidi House, 2026 partner" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="partners/palour.png" alt="Palour, 2026 partner" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="partners/tradepal.png" alt="tradepal.png, 2026 partner" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="partners/eko.png" alt="Eko, 2026 partner" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="partners/amapianodistrict.jpg" alt="Amapiano District, 2026 partner" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="partners/chekril.jpeg" alt="Chekril, 2026 partner" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="partners/slowco.jpeg" alt="Slowco, 2026 partner" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/guiness.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/monster.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/boat.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/gidihouse.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/palour.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/tradepal.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/eko.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/amapianodistrict.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/chekril.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/slowco.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="partners/guiness.webp" alt="Guiness, 2026 partner" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="partners/monster.webp" alt="Monster, 2026 partner" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="partners/boat.webp" alt="Boat, 2026 partner" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="partners/gidihouse.webp" alt="Gidi House, 2026 partner" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="partners/palour.webp" alt="Palour, 2026 partner" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="partners/tradepal.webp" alt="tradepal.png, 2026 partner" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="partners/eko.webp" alt="Eko, 2026 partner" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="partners/amapianodistrict.webp" alt="Amapiano District, 2026 partner" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="partners/chekril.webp" alt="Chekril, 2026 partner" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="partners/slowco.webp" alt="Slowco, 2026 partner" loading="lazy" /></div>
             </div>
           </div>
         </div>
@@ -914,26 +908,26 @@
           </div>
           <div class="sponsor-logos reveal" aria-label="Previously">
             <div class="sponsor-logo-track">
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/cngn.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/coinbase.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/tradepal.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/wema.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/zenith.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/crello.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/techpoint.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/uglycash.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/finahq.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/onboard.jpg" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="sponsors/cngn.png" alt="CNGN" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="sponsors/coinbase.png" alt="Coinbase" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="sponsors/tradepal.png" alt="TradePal" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="sponsors/wema.png" alt="Wema" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="sponsors/zenith.png" alt="Zenith" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="sponsors/crello.png" alt="Crello" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="sponsors/techpoint.png" alt="Techpoint Africa" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="sponsors/uglycash.png" alt="UglyCash" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="sponsors/finahq.png" alt="FinaHQ" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="sponsors/onboard.jpg" alt="Onboard" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/cngn.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/coinbase.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/tradepal.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/wema.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/zenith.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/crello.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/techpoint.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/uglycash.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/finahq.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="sponsors/onboard.webp" alt="" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="sponsors/cngn.webp" alt="CNGN" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="sponsors/coinbase.webp" alt="Coinbase" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="sponsors/tradepal.webp" alt="TradePal" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="sponsors/wema.webp" alt="Wema" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="sponsors/zenith.webp" alt="Zenith" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="sponsors/crello.webp" alt="Crello" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="sponsors/techpoint.webp" alt="Techpoint Africa" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="sponsors/uglycash.webp" alt="UglyCash" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="sponsors/finahq.webp" alt="FinaHQ" loading="lazy" /></div>
+              <div class="sponsor-logo"><img src="sponsors/onboard.webp" alt="Onboard" loading="lazy" /></div>
             </div>
           </div>
         </div>
@@ -947,7 +941,7 @@
         <div class="eyebrow">Confirmation deadline / November 7, 2026</div>
         <h2 class="display display-lg">Conferences give you a booth.<br /><span style="color:var(--gold-bright)">We give you the whole vibe.</span></h2>
         <p>Slots are allocated first-confirmed, not first-inquired. Lock in your activation, table placement and product-drop timing before the room fills.</p>
-        <a class="btn btn-gold" href="https://calendly.com/femiadegolu-hltd/30min?month=2026-07" target="_blank" rel="noopener">Talk partnership <img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" /></a>
+        <a class="btn btn-gold" href="https://calendly.com/femiadegolu-hltd/30min?month=2026-07" target="_blank" rel="noopener">Talk partnership <img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" /></a>
         <div class="contact-line">onchainfestival@gmail.com &nbsp; / &nbsp; <a href="https://wa.me/2349071679312" target="_blank" rel="noopener">WhatsApp +234 907 167 9312</a></div>
       </div>
     </section>
@@ -1035,14 +1029,14 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#top" class="brand"><span class="brand-mark"><img src="icon.png" alt="Onchain Festival" /></span> OFF-DUTY</a>
+          <a href="#top" class="brand"><span class="brand-mark"><img src="icon-180.webp" alt="Onchain Festival" loading="lazy" decoding="async" /></span> OFF-DUTY</a>
           <p>Off-Duty by Onchain Festival. A tech rave where brands, creators and the room shape the story together.</p>
           <div class="social-links" aria-label="Social links">
-            <a href="https://www.linkedin.com/company/onchain-festival/" target="_blank" rel="noopener" class="social-link" title="LinkedIn" aria-label="LinkedIn"><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/linkedin.svg" alt="" /></a>
-            <a href="https://x.com/onchainfestival" target="_blank" rel="noopener" class="social-link" title="X" aria-label="X"><img src="https://simpleicons.org/icons/x.svg" alt="" /></a>
-            <a href="https://www.youtube.com/@onchainfestival" target="_blank" rel="noopener" class="social-link" title="YouTube" aria-label="YouTube"><img src="https://simpleicons.org/icons/youtube.svg" alt="" /></a>
-            <a href="https://www.instagram.com/onchain_festival?stkn=bm44dmNpa2txeGNl" target="_blank" rel="noopener" class="social-link" title="Instagram" aria-label="Instagram"><img src="https://simpleicons.org/icons/instagram.svg" alt="" /></a>
-            <a href="https://wa.me/2349071679312" target="_blank" rel="noopener" class="social-link" title="WhatsApp" aria-label="WhatsApp"><img src="https://simpleicons.org/icons/whatsapp.svg" alt="" /></a>
+            <a href="https://www.linkedin.com/company/onchain-festival/" target="_blank" rel="noopener" class="social-link" title="LinkedIn" aria-label="LinkedIn"><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/linkedin.svg" alt="" loading="lazy" decoding="async" /></a>
+            <a href="https://x.com/onchainfestival" target="_blank" rel="noopener" class="social-link" title="X" aria-label="X"><img src="https://simpleicons.org/icons/x.svg" alt="" loading="lazy" decoding="async" /></a>
+            <a href="https://www.youtube.com/@onchainfestival" target="_blank" rel="noopener" class="social-link" title="YouTube" aria-label="YouTube"><img src="https://simpleicons.org/icons/youtube.svg" alt="" loading="lazy" decoding="async" /></a>
+            <a href="https://www.instagram.com/onchain_festival?stkn=bm44dmNpa2txeGNl" target="_blank" rel="noopener" class="social-link" title="Instagram" aria-label="Instagram"><img src="https://simpleicons.org/icons/instagram.svg" alt="" loading="lazy" decoding="async" /></a>
+            <a href="https://wa.me/2349071679312" target="_blank" rel="noopener" class="social-link" title="WhatsApp" aria-label="WhatsApp"><img src="https://simpleicons.org/icons/whatsapp.svg" alt="" loading="lazy" decoding="async" /></a>
           </div>
         </div>
         <div class="footer-col">
@@ -1089,6 +1083,7 @@
     const raveGate = document.getElementById('rave-gate');
     const raveGateEnter = document.getElementById('rave-gate-enter');
     const raveAudio = document.getElementById('rave-audio');
+    const heroVideo = document.querySelector('.hero-video');
     const audioPlay = document.getElementById('audio-play');
     const navLinks = document.getElementById('nav-links');
     const mobileToggle = document.getElementById('mobile-toggle');
@@ -1103,6 +1098,32 @@
     const isDesktop = () => window.matchMedia('(min-width: 701px)').matches;
     const cometTargets = [partnerCards[1] || partnerCards[0], previouslyCards[0], partnerCards[3] || partnerCards[0]];
     let cometState = { x: -30, y: window.innerHeight * .2, vx: 0, vy: 0, targetIndex: 0, lastTime: 0, pauseUntil: 0, sectionWasVisible: false, started: false, finished: false };
+    let cometSectionVisible = false;
+    let cometAnimationFrame = 0;
+
+    function scheduleCometFrame() {
+      if (cometSectionVisible && !cometState.finished && !cometAnimationFrame) {
+        cometAnimationFrame = requestAnimationFrame(animateComet);
+      }
+    }
+
+    function stopCometFrame() {
+      if (cometAnimationFrame) cancelAnimationFrame(cometAnimationFrame);
+      cometAnimationFrame = 0;
+    }
+
+    const cometSection = document.querySelector('.sponsor-section');
+    const cometVisibilityObserver = new IntersectionObserver(entries => {
+      cometSectionVisible = entries.some(entry => entry.isIntersecting);
+      if (cometSectionVisible) {
+        scheduleCometFrame();
+      } else {
+        stopCometFrame();
+        cometState.sectionWasVisible = false;
+        cometOrb.style.opacity = '0';
+      }
+    }, { rootMargin: '80px 0px' });
+    if (cometSection) cometVisibilityObserver.observe(cometSection);
 
     function cardCenter(card) {
       const rect = card.getBoundingClientRect();
@@ -1128,6 +1149,7 @@
     }
 
     function animateComet(timestamp) {
+      cometAnimationFrame = 0;
       const delta = Math.min(34, timestamp - cometState.lastTime || 16);
       cometState.lastTime = timestamp;
       const target = cometTargets[cometState.targetIndex];
@@ -1135,12 +1157,8 @@
         cometOrb.style.opacity = '0';
         return;
       }
-      const sectionRect = document.querySelector('.sponsor-section').getBoundingClientRect();
-      const sectionVisible = sectionRect.bottom > -80 && sectionRect.top < window.innerHeight + 80;
-      if (!sectionVisible) {
+      if (!cometSectionVisible) {
         cometOrb.style.opacity = '0';
-        if (!cometState.started) cometState.sectionWasVisible = false;
-        requestAnimationFrame(animateComet);
         return;
       }
       if (!cometState.sectionWasVisible) {
@@ -1189,14 +1207,16 @@
       cometOrb.style.setProperty('--comet-trail', `${Math.min(170, 50 + speed * 8)}px`);
       cometOrb.style.transform = `translate(${cometState.x}px, ${cometState.y}px) rotate(${angle}rad)`;
       if (timestamp > cometState.pauseUntil) cometOrb.style.opacity = '1';
-      requestAnimationFrame(animateComet);
+      scheduleCometFrame();
     }
 
     function startCometIfDesktop() {
       if (!isDesktop() || !partnerCards.length || !previouslyCards.length) {
+        stopCometFrame();
         cometOrb.style.opacity = '0';
         return;
       }
+      stopCometFrame();
       const firstTarget = partnerCards[1] || partnerCards[0];
       const firstPoint = cardCenter(firstTarget);
       cometState.x = firstPoint.x - 260;
@@ -1207,7 +1227,7 @@
       cometState.pauseUntil = 0;
       cometState.targetIndex = 0;
       launchAtTarget(firstTarget, 13);
-      requestAnimationFrame(animateComet);
+      scheduleCometFrame();
     }
 
     if (window.matchMedia('(max-width: 700px)').matches) {
@@ -1236,6 +1256,7 @@
         });
       }
       if (!isDesktop()) {
+        stopCometFrame();
         cometOrb.style.opacity = '0';
         return;
       }
@@ -1256,6 +1277,13 @@
       if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
     }), { threshold: .12 });
     document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+    const backgroundObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.backgroundImage = `url("${entry.target.dataset.backgroundImage}")`;
+        backgroundObserver.unobserve(entry.target);
+      }
+    }), { rootMargin: '200px 0px' });
+    document.querySelectorAll('[data-background-image]').forEach(element => backgroundObserver.observe(element));
 
     function syncAudioControls() {
       const isPlaying = !raveAudio.paused && !raveAudio.ended;
@@ -1263,12 +1291,21 @@
       audioPlay.setAttribute('aria-label', isPlaying ? 'Pause rave beat' : 'Play rave beat');
     }
 
-    raveAudio.play().catch(() => {
-      raveAudio.muted = true;
-      raveAudio.play().catch(() => {});
-      syncAudioControls();
-    });
     raveGateEnter.addEventListener('click', async () => {
+      const audioSource = raveAudio.querySelector('source[data-src]');
+      if (audioSource) {
+        audioSource.src = audioSource.dataset.src;
+        audioSource.removeAttribute('data-src');
+        raveAudio.load();
+      }
+      const videoSource = heroVideo.querySelector('source[data-src]');
+      if (videoSource) {
+        videoSource.src = videoSource.dataset.src;
+        videoSource.removeAttribute('data-src');
+        heroVideo.load();
+        heroVideo.play().catch(error => console.warn('Unable to play the hero video.', error));
+      }
+      raveGate.hidden = true;
       raveAudio.muted = false;
       try {
         await raveAudio.play();
@@ -1276,7 +1313,6 @@
         raveAudio.muted = true;
         await raveAudio.play().catch(() => {});
       }
-      raveGate.hidden = true;
       syncAudioControls();
     });
     raveGate.addEventListener('pointermove', event => {
