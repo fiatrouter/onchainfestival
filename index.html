@@ -94,7 +94,10 @@
     .ticket-option-name { display: block; color: #fff9ed; font-size: .96rem; font-weight: 700; }
     .ticket-option-note { display: block; margin-top: .25rem; color: rgba(255,255,255,.48); font-size: .72rem; }
     .ticket-option-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .55rem; margin-top: .45rem; color: var(--gold-bright); font-size: .82rem; font-weight: 700; white-space: nowrap; }
+    .ticket-option-price s { color: rgba(255,255,255,.48); font-size: .72rem; font-weight: 400; }
     .ticket-option-price strong { color: var(--gold-bright); font-size: inherit; }
+    .ticket-table-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem; color: var(--ink); }
+    .ticket-table-price s { color: rgba(17,17,17,.48); font-size: .78rem; font-weight: 400; }
     .ticket-table-price strong { display: block; color: var(--ink); }
     .ticket-sales-proof { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
     .ticket-sales-proof span, .table-availability { display: inline-block; padding: .55rem .8rem; border: 1px solid rgba(240,198,92,.42); background: rgba(200,150,42,.08); color: var(--gold-bright); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -660,8 +663,8 @@
           <table class="ticket-table">
             <thead><tr><th>Tier</th><th>Price</th><th>What's included</th><th>Purpose</th></tr></thead>
             <tbody>
-              <tr><td>VIP Cocktail<small>120+ tickets sold</small></td><td><span class="ticket-table-price"><strong>NGN 80,000</strong></span><small>per person</small></td><td>Named cocktail table, one complimentary cocktail, headset and finger food. Standing access keeps people moving and mingling.</td><td>The networking engine.</td></tr>
-              <tr><td>Standard<small>200+ tickets sold</small></td><td><span class="ticket-table-price"><strong>NGN 20,000</strong></span><small>per person</small></td><td>Full festival grounds: stage, food trucks, games and installations. Standing only.</td><td>Volume and energy: the crowd that makes it feel alive.</td></tr>
+              <tr><td>VIP Cocktail<small>120+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="VIP Cocktail">Loading live price...</span><small class="ticket-sale-copy">per person · 50% off with OFFDUTY50 through November 12, 2026</small></td><td>Named cocktail table, one complimentary cocktail, headset and finger food. Standing access keeps people moving and mingling.</td><td>The networking engine.</td></tr>
+              <tr><td>Standard<small>200+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="Standard">Loading live price...</span><small class="ticket-sale-copy">per person · 50% off with OFFDUTY50 through November 12, 2026</small></td><td>Full festival grounds: stage, food trucks, games and installations. Standing only.</td><td>Volume and energy: the crowd that makes it feel alive.</td></tr>
               <tr><td>Investor Lounge</td><td>Badge only</td><td>A curated space inside the festival where investors and founders connect: same energy, higher-stakes conversation.</td><td>Strictly by invitation.</td></tr>
             </tbody>
           </table>
@@ -881,6 +884,7 @@
             <div><span>Admissions</span><strong id="ticket-cart-count">0 tickets</strong></div>
             <dl class="ticket-cart-prices">
               <div><dt>Subtotal</dt><dd id="ticket-cart-subtotal">NGN 0</dd></div>
+              <div id="ticket-cart-discount-row"><dt>OFFDUTY50 · 50% off</dt><dd id="ticket-cart-discount"></dd></div>
               <div class="ticket-cart-total"><dt>Total</dt><dd id="ticket-cart-total">NGN 0</dd></div>
             </dl>
           </div>
@@ -917,6 +921,7 @@
           <div class="ticket-order-lines" id="summary-ticket-lines"></div>
           <dl class="ticket-summary">
             <div class="ticket-summary-row"><dt>Subtotal</dt><dd id="summary-subtotal"></dd></div>
+            <div class="ticket-summary-row" id="summary-discount-row"><dt>OFFDUTY50 · 50% off</dt><dd id="summary-discount"></dd></div>
             <div class="ticket-summary-row ticket-order-total"><dt>Total</dt><dd id="summary-total"></dd></div>
           </dl>
           <p class="ticket-fee-note">Any payment fees are confirmed in secure checkout.</p>
@@ -1005,6 +1010,8 @@
     const partnerCards = Array.from(document.querySelectorAll('.partner-showcase .sponsor-logo'));
     const previouslyCards = Array.from(document.querySelectorAll('.sponsor-showcase .sponsor-logo'));
     const cometLayer = document.querySelector('.comet-layer');
+    const ticketSaleDeadline = new Date('2026-11-13T00:00:00+01:00').getTime();
+    const isTicketDiscountActive = () => Date.now() < ticketSaleDeadline;
     const isDesktop = () => window.matchMedia('(min-width: 701px)').matches;
     const cometTargets = [partnerCards[1] || partnerCards[0], previouslyCards[0], partnerCards[3] || partnerCards[0]];
     let cometState = { x: -30, y: window.innerHeight * .2, vx: 0, vy: 0, targetIndex: 0, lastTime: 0, pauseUntil: 0, sectionWasVisible: false, started: false, finished: false };
@@ -1233,6 +1240,7 @@
     };
     const ticketStepLabels = document.querySelectorAll('.ticket-step');
     let ticketTypesLoaded = false;
+    let ticketTypesPromise = null;
     const ticketQuantities = new Map();
     const ticketTypesByRef = new Map();
     let activeLeadId = null;
@@ -1274,9 +1282,46 @@
       return `NGN ${(amountMinor / 100).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
-    function formatTicketPrice(ticket) {
-      const price = getTicketPriceMinor(ticket);
-      return price ? ` - ${formatNaira(price)}` : '';
+    function renderTicketPrice(element, ticket, quantity = 1) {
+      const regularPrice = getTicketPriceMinor(ticket) * quantity;
+      if (!regularPrice) {
+        element.textContent = 'Price unavailable';
+        return;
+      }
+
+      const regular = document.createElement('s');
+      regular.textContent = formatNaira(regularPrice);
+      if (isTicketDiscountActive()) {
+        const discounted = document.createElement('strong');
+        discounted.textContent = formatNaira(Math.round(regularPrice / 2));
+        element.replaceChildren(regular, discounted);
+      } else {
+        const price = document.createElement('strong');
+        price.textContent = formatNaira(regularPrice);
+        element.replaceChildren(price);
+      }
+    }
+
+    function updateTicketTablePrices() {
+      const ticketTypes = [...ticketTypesByRef.values()];
+      document.querySelectorAll('.ticket-table-price[data-ticket-name]').forEach(priceElement => {
+        const expectedName = priceElement.dataset.ticketName.trim().toLowerCase();
+        const ticket = ticketTypes.find(item => getTicketText(item.name || item.label, '').trim().toLowerCase() === expectedName);
+        if (ticket) renderTicketPrice(priceElement, ticket);
+        else priceElement.textContent = ticketTypesLoaded ? 'See live ticket options' : 'Loading live price...';
+      });
+    }
+
+    function refreshTicketPriceDisplays() {
+      ticketOptions.querySelectorAll('.ticket-option').forEach(option => {
+        const ticket = ticketTypesByRef.get(option.dataset.ticketRef);
+        if (ticket) renderTicketPrice(option.querySelector('.ticket-option-price'), ticket);
+      });
+      updateTicketTablePrices();
+      document.querySelectorAll('.ticket-sale-copy').forEach(note => {
+        note.hidden = !isTicketDiscountActive();
+      });
+      updateCartSummary();
     }
 
     function showCommunityJoinPrompt() {
@@ -1399,32 +1444,46 @@
 
     async function loadTicketTypes() {
       if (ticketTypesLoaded) return;
-      const response = await fetch('/api/tickets/event', { headers: { Accept: 'application/json' } });
-      const responseText = await response.text();
-      let result;
-      try { result = JSON.parse(responseText); }
-      catch (error) { throw new Error('Ticket service is not connected on this deployment. Please try again shortly.'); }
-      if (!response.ok) throw new Error(getApiErrorMessage(result, 'Ticket information unavailable.'));
-      ticketOptions.replaceChildren(...result.ticketTypes.map(ticket => {
-        const option = document.createElement('div');
-        option.className = 'ticket-option';
-        option.dataset.ticketRef = ticket.ref;
-        option.innerHTML = '<span><strong class="ticket-option-name"></strong><small class="ticket-option-note"></small><strong class="ticket-option-price"></strong></span><div class="ticket-option-quantity"><button type="button" data-quantity-delta="-1" aria-label="Remove one ticket">-</button><output class="ticket-option-count">0</output><button type="button" data-quantity-delta="1" aria-label="Add one ticket">+</button></div>';
-        const ticketName = getTicketText(ticket.name || ticket.label, 'Ticket');
-        option.querySelector('.ticket-option-name').textContent = ticketName;
-        option.querySelector('.ticket-option-note').textContent = getTicketText(ticket.description || ticket.subtitle, 'Festival access');
-        option.querySelector('.ticket-option-price').textContent = formatTicketPrice(ticket).replace(' - ', '');
-        option.querySelector('[data-quantity-delta="-1"]').setAttribute('aria-label', `Remove one ${ticketName}`);
-        option.querySelector('[data-quantity-delta="1"]').setAttribute('aria-label', `Add one ${ticketName}`);
-        option.querySelectorAll('[data-quantity-delta]').forEach(button => button.addEventListener('click', () => {
-          const currentQuantity = ticketQuantities.get(ticket.ref) || 0;
-          updateTicketQuantity(ticket, option, currentQuantity + Number(button.dataset.quantityDelta));
+      if (ticketTypesPromise) return ticketTypesPromise;
+
+      ticketTypesPromise = (async () => {
+        const response = await fetch('/api/tickets/event', { headers: { Accept: 'application/json' } });
+        const responseText = await response.text();
+        let result;
+        try { result = JSON.parse(responseText); }
+        catch (error) { throw new Error('Ticket service is not connected on this deployment. Please try again shortly.'); }
+        if (!response.ok) throw new Error(getApiErrorMessage(result, 'Ticket information unavailable.'));
+        const ticketTypes = result.ticketTypes || [];
+        ticketOptions.replaceChildren(...ticketTypes.map(ticket => {
+          const option = document.createElement('div');
+          option.className = 'ticket-option';
+          option.dataset.ticketRef = ticket.ref;
+          option.innerHTML = '<span><strong class="ticket-option-name"></strong><small class="ticket-option-note"></small><span class="ticket-option-price"></span></span><div class="ticket-option-quantity"><button type="button" data-quantity-delta="-1" aria-label="Remove one ticket">-</button><output class="ticket-option-count">0</output><button type="button" data-quantity-delta="1" aria-label="Add one ticket">+</button></div>';
+          const ticketName = getTicketText(ticket.name || ticket.label, 'Ticket');
+          option.querySelector('.ticket-option-name').textContent = ticketName;
+          option.querySelector('.ticket-option-note').textContent = getTicketText(ticket.description || ticket.subtitle, 'Festival access');
+          renderTicketPrice(option.querySelector('.ticket-option-price'), ticket);
+          option.querySelector('[data-quantity-delta="-1"]').setAttribute('aria-label', `Remove one ${ticketName}`);
+          option.querySelector('[data-quantity-delta="1"]').setAttribute('aria-label', `Add one ${ticketName}`);
+          option.querySelectorAll('[data-quantity-delta]').forEach(button => button.addEventListener('click', () => {
+            const currentQuantity = ticketQuantities.get(ticket.ref) || 0;
+            updateTicketQuantity(ticket, option, currentQuantity + Number(button.dataset.quantityDelta));
+          }));
+          ticketTypesByRef.set(ticket.ref, ticket);
+          return option;
         }));
-        ticketTypesByRef.set(ticket.ref, ticket);
-        return option;
-      }));
-      ticketTypesLoaded = true;
-      updateCartSummary();
+        ticketTypesLoaded = true;
+        refreshTicketPriceDisplays();
+      })();
+      try {
+        await ticketTypesPromise;
+      } catch (error) {
+        ticketTypesPromise = null;
+        document.querySelectorAll('.ticket-table-price[data-ticket-name]').forEach(priceElement => {
+          priceElement.textContent = 'Live price unavailable';
+        });
+        throw error;
+      }
     }
 
     function updateTicketQuantity(ticket, option, quantity) {
@@ -1456,12 +1515,20 @@
       const subtotal = selectedTickets.reduce((total, selected) => {
         return total + getTicketPriceMinor(ticketTypesByRef.get(selected.ticketTypeRef)) * selected.quantity;
       }, 0);
+      const total = isTicketDiscountActive()
+        ? selectedTickets.reduce((amount, selected) => amount + Math.round(getTicketPriceMinor(ticketTypesByRef.get(selected.ticketTypeRef)) / 2) * selected.quantity, 0)
+        : subtotal;
+      const discount = subtotal - total;
       const count = getTotalQuantity();
       document.getElementById('ticket-cart-count').textContent = `${count} ${count === 1 ? 'ticket' : 'tickets'}`;
       document.getElementById('ticket-cart-subtotal').textContent = formatNaira(subtotal);
-      document.getElementById('ticket-cart-total').textContent = formatNaira(subtotal);
+      document.getElementById('ticket-cart-discount-row').hidden = !discount;
+      document.getElementById('ticket-cart-discount').textContent = `-${formatNaira(discount)}`;
+      document.getElementById('ticket-cart-total').textContent = formatNaira(total);
       document.getElementById('summary-subtotal').textContent = formatNaira(subtotal);
-      document.getElementById('summary-total').textContent = formatNaira(subtotal);
+      document.getElementById('summary-discount-row').hidden = !discount;
+      document.getElementById('summary-discount').textContent = `-${formatNaira(discount)}`;
+      document.getElementById('summary-total').textContent = formatNaira(total);
     }
 
     function showTicketView(view) {
@@ -1480,7 +1547,7 @@
         const name = document.createElement('span');
         name.textContent = `${getTicketText(ticket?.name || ticket?.label, 'Ticket')} x${quantity}`;
         const price = document.createElement('span');
-        price.textContent = formatNaira(getTicketPriceMinor(ticket) * quantity);
+        renderTicketPrice(price, ticket, quantity);
         line.append(name, price);
         return line;
       });
@@ -1527,6 +1594,10 @@
       try { await loadTicketTypes(); ticketStatus.textContent = ''; }
       catch (error) { ticketStatus.textContent = error.message; }
     }));
+    loadTicketTypes().catch(error => console.error('Ticket price preload failed:', error.message));
+    if (isTicketDiscountActive()) {
+      setTimeout(refreshTicketPriceDisplays, ticketSaleDeadline - Date.now());
+    }
     if (new URLSearchParams(window.location.search).get('tickets') === '1') {
       document.querySelector('.frontdesk-cta-button').click();
     }
