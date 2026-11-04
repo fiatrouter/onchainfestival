@@ -118,6 +118,7 @@
     .ticket-section-label { margin-bottom: .7rem; color: rgba(255,255,255,.58); font-size: .67rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
     .ticket-form label { display: grid; gap: .45rem; color: rgba(255,255,255,.58); font-size: .67rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
     .ticket-form label span { color: rgba(255,255,255,.38); font-weight: 400; letter-spacing: .04em; text-transform: none; }
+    .ticket-form label .ticket-field-label { color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
     .ticket-form input { width: 100%; min-height: 48px; padding: .85rem 1rem; border: 1px solid rgba(255,255,255,.18); border-radius: 0; outline: 0; background: rgba(0,0,0,.48); color: var(--fog); font: inherit; transition: border-color .2s, background .2s, box-shadow .2s; }
     .ticket-form input:focus { border-color: var(--gold-bright); background: rgba(200,150,42,.07); box-shadow: 0 0 0 3px rgba(200,150,42,.12); }
     .ticket-details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -155,6 +156,48 @@
     .ticket-form button[type="submit"] { width: 100% !important; min-height: 54px; cursor: pointer; border-radius: 0 !important; letter-spacing: .12em; }
     .ticket-form button:disabled { cursor: wait; opacity: .6; }
     .ticket-form-status { min-height: 1.3em; color: var(--gold-bright); font-size: .8rem; }
+    @media (min-width: 701px) {
+      .ticket-dialog { max-height: min(700px, calc(100% - 2rem)); }
+      .ticket-dialog-inner { padding: 1.5rem; }
+      .ticket-steps { margin: 1rem 0 1.1rem; padding: .6rem 0; }
+      .ticket-form { gap: .65rem; margin-top: .8rem; }
+      .ticket-section-label { margin-bottom: .35rem; }
+      .ticket-form label { gap: .3rem; }
+      .ticket-form input, .ticket-form select { min-height: 40px; padding: .55rem .75rem; }
+      .ticket-details-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+      .ticket-details-grid label:last-child { grid-column: auto; }
+      .ticket-recipient { gap: .45rem; }
+      .ticket-recipient legend { margin-bottom: .35rem; }
+      .ticket-recipient-option { min-height: 36px; }
+      .ticket-actions { margin-top: .6rem; }
+      .ticket-form button[type="submit"] { width: auto !important; min-height: 48px; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-options { gap: .4rem; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-option { gap: .6rem; padding: .55rem .75rem; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-option-name { font-size: .86rem; line-height: 1.15; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-option-note { margin-top: .1rem; font-size: .66rem; line-height: 1.2; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-option-price { gap: .35rem; margin-top: .2rem; font-size: .76rem; line-height: 1.2; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-option-quantity { gap: .35rem; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-option-quantity button { width: 28px; height: 28px; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .7rem; margin-top: .4rem; padding: .4rem 0; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart strong { margin-top: 0; font-size: .82rem; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart-prices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .1rem .5rem; max-width: none; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart-prices div { display: grid; justify-content: start; gap: 0; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart-prices dt { font-size: .56rem; letter-spacing: .04em; white-space: nowrap; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart-prices dd { font-size: .68rem; text-align: left; white-space: nowrap; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart-prices .ticket-cart-total { margin: 0; padding: 0 0 0 .45rem; border-top: 0; border-left: 1px solid rgba(255,255,255,.15); }
+      .ticket-selection-status:empty { display: none; }
+      .ticket-form .ticket-actions { margin-top: .35rem; }
+      .ticket-form .ticket-actions .btn { min-height: 38px; min-width: 110px; padding: .45rem .9rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-order-lines { gap: .35rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-summary { gap: .35rem; padding: .65rem .8rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-summary-row { padding-bottom: .35rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-order-total { margin-top: .3rem; padding-top: .3rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-fee-note { margin-top: .25rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-contact-summary { gap: .2rem; margin-top: .45rem; font-size: .72rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-form-status:empty { display: none; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-actions { margin-top: .45rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-actions .btn { min-height: 42px; }
+    }
     .audio-dock { position: fixed; right: 1rem; bottom: 1rem; z-index: 15; display: flex; align-items: center; gap: .45rem; padding: .45rem; border: 1px solid rgba(240,198,92,.35); background: rgba(8,8,8,.88); box-shadow: 0 12px 32px rgba(0,0,0,.35); backdrop-filter: blur(12px); }
     .audio-dock-speaker { color: var(--gold-bright); font-size: .9rem; line-height: 1; }
     .audio-dock-label { margin: 0 .35rem; color: var(--gold-bright); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -469,6 +512,51 @@
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } .hero-title-line { opacity: 1; transform: none; animation: none; } .hero-title-line + .hero-title-line { display: none; } }
     @media (max-width: 900px) { .nav-links { display: none; } .mobile-toggle { display: block; } .nav-links.open { position: absolute; top: 4.5rem; left: 1rem; right: 1rem; display: grid; gap: 1rem; padding: 1.2rem; background: rgba(8,8,8,.96); border: 1px solid var(--line); } .tiers { grid-template-columns: repeat(3, 1fr); } .audience-grid { gap: 2rem; } .tier-mainstage { grid-column: span 3; } .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; } .off-duty-intro { display: block; } .off-duty-intro .section-header { margin-bottom: 1rem; } .off-duty-scene { display: none; } .inspo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 700px) { .container { width: min(var(--max), calc(100% - 2rem)); } .hero-content { padding: 8rem 0 3rem; } .hero h1 { height: 2.15em; font-size: clamp(2.2rem, 11vw, 4.5rem); } .hero-title-line { left: 50%; max-width: 100%; overflow-wrap: anywhere; } .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2.7rem; } .hero-actions .btn { width: 100% !important; min-height: 42px; padding: .62rem .95rem; font-size: .68rem; letter-spacing: .025em; } .hero-side-note { display: none; } .hero-meta { gap: 1.1rem; } .meta-item strong { font-size: .86rem; } .section { padding: 5.5rem 0; } .audience-grid { grid-template-columns: 1fr; } .audience-art { min-height: 330px; order: 2; } .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 160px 160px; } .gallery-card:first-child { grid-column: span 2; grid-row: span 1; } .numbers { grid-template-columns: 1fr 1fr; } .number:nth-child(2) { border-right: 0; } .number:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .experiences { grid-template-columns: 1fr 1fr; } .experience { min-height: 230px; padding: 1.3rem; } .off-duty-confetti { font-size: .48rem; letter-spacing: .1em; } .tiers { grid-template-columns: 1fr; } .tier { min-height: auto; } .tier-mainstage { grid-column: auto; display: block; } .tier-mainstage .tier-list { margin-top: 1.2rem; } .tier-price { margin-top: 1.2rem; } .inspo-grid { grid-template-columns: 1fr; } .sponsor-logo { width: 150px; min-height: 92px; padding: 0; } .final-cta h2 { font-size: clamp(2.2rem, 11vw, 4rem); } .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; } .footer-bottom { align-items: flex-start; flex-direction: column; } .ticket-dialog-inner { padding: 1.5rem; } .ticket-dialog h2 { font-size: 1.8rem; } .ticket-steps { gap: .45rem; } .ticket-step { font-size: .56rem; letter-spacing: .1em; } .ticket-details-grid { grid-template-columns: 1fr; } .ticket-details-grid label:last-child { grid-column: auto; } .ticket-actions { flex-direction: column-reverse; } .ticket-actions .btn { width: 100% !important; max-width: 100%; } }
+    @media (max-width: 700px) {
+      .ticket-dialog { width: calc(100% - 1rem); max-height: calc(100vh - 1rem); }
+      .ticket-dialog-inner { padding: .8rem; }
+      .ticket-dialog h2 { margin-top: .25rem; font-size: 1.4rem; }
+      .ticket-dialog-close { flex: 0 0 30px; width: 30px; height: 30px; }
+      .ticket-steps { gap: .3rem; margin: .55rem 0 .65rem; padding: .4rem 0; }
+      .ticket-form { gap: .45rem; margin-top: .5rem; }
+      .ticket-form label { gap: .2rem; font-size: .61rem; }
+      .ticket-section-label { margin-bottom: .25rem; }
+      .ticket-form input, .ticket-form select { min-height: 38px; padding: .45rem .55rem; }
+      .ticket-form .ticket-details-grid input { height: 38px; min-height: 38px; }
+      .ticket-details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+      .ticket-details-grid label:last-child { grid-column: 1 / -1; }
+      .ticket-recipient { gap: .3rem; }
+      .ticket-recipient legend { margin-bottom: .25rem; }
+      .ticket-recipient-option { min-height: 34px; padding: .35rem .45rem; font-size: .64rem; }
+      .ticket-guest-fields { gap: .55rem; }
+      .ticket-form-status { min-height: 0; font-size: .7rem; }
+      .ticket-form-status:empty { display: none; }
+      .ticket-actions { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: .5rem; margin-top: .4rem; }
+      .ticket-actions .btn, .ticket-form .ticket-actions .btn { width: 100% !important; min-width: 0; min-height: 38px; padding: .45rem .5rem; font-size: .63rem; letter-spacing: .02em; }
+      .ticket-form button[type="submit"] { min-height: 38px; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-options { gap: .35rem; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-option { gap: .5rem; padding: .5rem .65rem; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-option-name { font-size: .82rem; line-height: 1.15; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-option-note { margin-top: .1rem; font-size: .62rem; line-height: 1.2; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-option-price { gap: .3rem; margin-top: .15rem; font-size: .7rem; line-height: 1.2; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-option-quantity { gap: .3rem; font-size: .66rem; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-option-quantity button { width: 27px; height: 27px; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart { gap: .55rem; margin-top: .35rem; padding: .4rem 0; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart strong { margin-top: 0; font-size: .76rem; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart-prices { gap: .15rem; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart-prices dt { font-size: .58rem; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart-prices dd { font-size: .68rem; }
+      .ticket-form .ticket-view#ticket-step-view .ticket-cart-prices .ticket-cart-total { margin-top: .15rem; padding-top: .15rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-summary { gap: .25rem; padding: .5rem .65rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-summary-row { gap: .5rem; padding-bottom: .25rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-summary dt { font-size: .6rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-summary dd { font-size: .72rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-order-total { margin-top: .15rem; padding-top: .15rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-fee-note { margin-top: .2rem; font-size: .65rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-contact-summary { grid-template-columns: auto 1fr; gap: .15rem .45rem; margin-top: .35rem; font-size: .68rem; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-contact-summary p:nth-child(odd) { font-weight: 700; }
+      .ticket-form .ticket-view#confirm-step-view .ticket-actions { margin-top: .35rem; }
+    }
     @media (max-width: 430px) { .brand { font-size: .72rem; } .brand-mark { width: 38px; height: 38px; } .nav-cta { display: none; } .hero-title-line { left: 0; } .hero-meta { display: grid; grid-template-columns: 1fr 1fr; } .experiences { grid-template-columns: 1fr; } .experience { min-height: 190px; } }
   </style>
 </head>
@@ -896,9 +984,9 @@
           <p class="ticket-section-label">Your details</p>
           <p class="ticket-fee-note">We save these details for this ticket order and may contact you only about completing or managing it, including if you leave before checkout. No marketing emails.</p>
           <div class="ticket-details-grid">
-            <label>Your full name<input id="ticket-name" name="name" type="text" autocomplete="name" maxlength="120" required /></label>
-            <label>Email (for your tickets)<input id="ticket-email" name="email" type="email" autocomplete="email" maxlength="200" required /></label>
-            <label>Phone <span>(optional)</span><input id="ticket-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
+            <label><span class="ticket-field-label">Your full name</span><input id="ticket-name" name="name" type="text" autocomplete="name" maxlength="120" required /></label>
+            <label><span class="ticket-field-label">Email (for your tickets)</span><input id="ticket-email" name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+            <label><span class="ticket-field-label">Phone <span>(optional)</span></span><input id="ticket-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
           </div>
           <fieldset class="ticket-recipient">
             <legend>Who is this ticket for?</legend>
@@ -908,9 +996,9 @@
             </div>
           </fieldset>
           <div class="ticket-guest-fields" id="ticket-guest-fields" hidden>
-            <label>Guest name<input id="ticket-guest-name" name="guestName" type="text" autocomplete="name" maxlength="120" /></label>
-            <label>Guest phone <span>(optional)</span><input id="ticket-guest-phone" name="guestPhone" type="tel" autocomplete="tel" maxlength="30" /></label>
-            <label>Guest email <span>(optional)</span><input id="ticket-guest-email" name="guestEmail" type="email" autocomplete="email" maxlength="200" /></label>
+            <label><span class="ticket-field-label">Guest name</span><input id="ticket-guest-name" name="guestName" type="text" autocomplete="name" maxlength="120" /></label>
+            <label><span class="ticket-field-label">Guest phone <span>(optional)</span></span><input id="ticket-guest-phone" name="guestPhone" type="tel" autocomplete="tel" maxlength="30" /></label>
+            <label><span class="ticket-field-label">Guest email <span>(optional)</span></span><input id="ticket-guest-email" name="guestEmail" type="email" autocomplete="email" maxlength="200" /></label>
           </div>
           <p class="ticket-form-status" id="ticket-contact-save-status" role="status"></p>
           <div class="ticket-actions"><button class="btn btn-ghost" id="ticket-back-to-ticket" type="button">Back</button><button class="btn btn-gold" id="ticket-to-confirm" type="button">Review order</button></div>
