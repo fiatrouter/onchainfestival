@@ -411,7 +411,7 @@
     .experience p { color: var(--muted); font-size: .85rem; }
     .programme-header { max-width: 760px; margin-bottom: 2.5rem; }
     .programme-header p { color: var(--muted); }
-    .programme-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .programme-days { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
     .programme-day { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(255,255,255,.12); background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); }
     .programme-day h3 { margin-bottom: 1.4rem; color: var(--gold-bright); font-size: clamp(1.35rem, 2.5vw, 1.8rem); }
     .programme-list { display: grid; list-style: none; }
@@ -656,14 +656,14 @@
     <section class="section section-dark" id="programme" aria-labelledby="programme-title">
       <div class="container">
         <div class="section-header programme-header reveal">
-          <div class="eyebrow">48 Hours OF Pure Energy</div>
+          <div class="eyebrow">One Night of Pure Energy</div>
           <div class="gold-rule"></div>
           <h2 class="display display-lg" id="programme-title">The Line Up</h2>
-          <p>Plan your two days Off-Duty. Times are listed in Lagos local time.</p>
+          <p>Join us December 9, from 2:00 PM until 2:00 AM on December 10. Times are listed in Lagos local time.</p>
         </div>
         <div class="programme-days">
-          <article class="programme-day reveal" aria-labelledby="programme-day-1">
-            <h3 id="programme-day-1">Day 1</h3>
+          <article class="programme-day reveal" aria-labelledby="programme-date">
+            <h3 id="programme-date">December 9</h3>
             <ol class="programme-list">
               <li class="programme-item"><time class="programme-time">2:00 PM – 4:00 PM</time><span class="programme-event">Games Arena Unlocked</span></li>
               <li class="programme-item"><time class="programme-time">4:00 PM – 6:00 PM</time><span class="programme-event">Frequency Hour (Silent Disco Vibe)</span></li>
@@ -671,20 +671,7 @@
               <li class="programme-item"><time class="programme-time">6:00 PM</time><span class="programme-event">Main Doors Open</span></li>
               <li class="programme-item"><time class="programme-time">6:00 PM – 8:00 PM</time><span class="programme-event">Comedy Block</span></li>
               <li class="programme-item"><time class="programme-time">9:00 PM – 11:00 PM</time><span class="programme-event">Variety Night and Entertainment</span></li>
-              <li class="programme-item"><time class="programme-time">12:00 AM</time><span class="programme-event">Close</span></li>
-            </ol>
-          </article>
-          <article class="programme-day reveal" aria-labelledby="programme-day-2">
-            <h3 id="programme-day-2">Day 2</h3>
-            <ol class="programme-list">
-              <li class="programme-item"><time class="programme-time">2:00 PM – 4:00 PM</time><span class="programme-event">Off Duty Brunch / Open Mic / Pass the Mic</span></li>
-              <li class="programme-item"><time class="programme-time">3:00 PM – 5:00 PM</time><span class="programme-event">Red Carpet</span></li>
-              <li class="programme-item"><time class="programme-time">4:00 PM – 5:00 PM</time><span class="programme-event">Founders Spotlight</span></li>
-              <li class="programme-item"><time class="programme-time">5:00 PM – 5:30 PM</time><span class="programme-event">Sunset Toast</span></li>
-              <li class="programme-item"><time class="programme-time">5:30 PM – 7:00 PM</time><span class="programme-event">Investors Lounge<span class="programme-tag">Badge Only</span></span></li>
-              <li class="programme-item"><time class="programme-time">7:00 PM</time><span class="programme-event">Off Duty Rave</span></li>
-              <li class="programme-item"><time class="programme-time">10:00 PM</time><span class="programme-event">Headline Act</span></li>
-              <li class="programme-item"><time class="programme-time">1:00 AM</time><span class="programme-event">Close</span></li>
+              <li class="programme-item"><time class="programme-time">2:00 AM (Dec 10)</time><span class="programme-event">Close</span></li>
             </ol>
           </article>
         </div>
