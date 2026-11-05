@@ -12,7 +12,7 @@
     input, button { border: 1px solid #6b1e2e; padding: 12px 14px; font: inherit; }
     input { background: #f7f0e5; color: #171014; flex: 1; }
     button { background: #e8b84b; color: #171014; cursor: pointer; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
     .card { border-top: 2px solid #e8b84b; padding: 20px 0; }
     .label { color: #c9bdb1; font: 12px sans-serif; letter-spacing: .12em; text-transform: uppercase; }
     .value { display: block; font-size: 48px; margin-top: 12px; }
@@ -54,6 +54,7 @@
   </form>
   <p id="status" role="status"></p>
   <section class="grid" aria-live="polite">
+    <div class="card"><span class="label">Unique visitors · 24 hours</span><strong class="value" id="visitors-24-hours">-</strong></div>
     <div class="card"><span class="label">Unique visitors · 30 days</span><strong class="value" id="visitors">-</strong></div>
     <div class="card"><span class="label">Page views · 30 days</span><strong class="value" id="views">-</strong></div>
     <div class="card"><span class="label">Registration clicks · 30 days</span><strong class="value" id="clicks">-</strong></div>
@@ -357,6 +358,7 @@ Lagos • 9–10 December 2026`;
         if (response.status === 401) throw new Error('Invalid stats token');
         if (!response.ok) throw new Error('Stats server unavailable');
         const stats = await response.json();
+        document.getElementById('visitors-24-hours').textContent = stats.uniqueVisitors24Hours;
         document.getElementById('visitors').textContent = stats.uniqueVisitors;
         document.getElementById('views').textContent = stats.pageViews;
         document.getElementById('clicks').textContent = stats.registrationClicks;

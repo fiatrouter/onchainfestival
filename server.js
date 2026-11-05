@@ -762,6 +762,7 @@ app.get('/api/stats', async (request, response) => {
   }
 
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const since24Hours = new Date(Date.now() - 24 * 60 * 60 * 1000);
   try {
     const [stats] = await events.aggregate([
       { $match: { createdAt: { $gte: since } } },
@@ -781,6 +782,21 @@ app.get('/api/stats', async (request, response) => {
                 _id: 0,
                 pageViews: 1,
                 registrationClicks: 1,
+                uniqueVisitors: { $size: '$visitors' }
+              }
+            }
+          ],
+          last24Hours: [
+            { $match: { createdAt: { $gte: since24Hours } } },
+            {
+              $group: {
+                _id: null,
+                visitors: { $addToSet: '$visitorId' }
+              }
+            },
+            {
+              $project: {
+                _id: 0,
                 uniqueVisitors: { $size: '$visitors' }
               }
             }
@@ -808,11 +824,13 @@ app.get('/api/stats', async (request, response) => {
       }
     ]).toArray();
     const summary = stats?.summary?.[0];
+    const last24Hours = stats?.last24Hours?.[0];
 
     return response.json({
       period: { from: since.toISOString(), to: new Date().toISOString() },
       pageViews: summary?.pageViews || 0,
       uniqueVisitors: summary?.uniqueVisitors || 0,
+      uniqueVisitors24Hours: last24Hours?.uniqueVisitors || 0,
       registrationClicks: summary?.registrationClicks || 0,
       countries: stats?.countries || []
     });
