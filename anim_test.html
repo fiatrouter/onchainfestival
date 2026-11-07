@@ -187,12 +187,6 @@
     .rave-gate-meta { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; color: rgba(255,255,255,.36); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; }
     .rave-gate.is-opening { animation: rave-gate-open .9s ease forwards; pointer-events: none; }
     @keyframes rave-gate-open { to { opacity: 0; transform: scale(1.04); } }
-    .drink-offer { position: fixed; inset: 0; z-index: 110; overflow: hidden; visibility: hidden; pointer-events: none; }
-    .drink-offer.is-active { visibility: visible; }
-    .drink-offer img { position: absolute; right: -3%; bottom: 0; width: clamp(400px, 60vw, 800px); height: min(100svh, 940px); object-fit: contain; object-position: right bottom; opacity: 0; mix-blend-mode: screen; filter: drop-shadow(0 0 26px rgba(240,198,92,.2)); transform: translate3d(112%, 0, 0) rotate(3deg); transform-origin: right bottom; }
-    .drink-offer.is-active img { animation: drink-offer-reach 4.8s ease-in-out forwards; }
-    @keyframes drink-offer-reach { 0%, 12% { opacity: 0; transform: translate3d(112%, 0, 0) rotate(3deg); } 25% { opacity: 1; } 43%, 72% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); } 100% { opacity: 0; transform: translate3d(112%, 0, 0) rotate(3deg); } }
-    @media (max-width: 700px) { .drink-offer img { right: -20%; width: min(104vw, 620px); height: min(88svh, 780px); } }
 
     .hero { min-height: 100svh; position: relative; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
     .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; filter: saturate(.7) contrast(1.12); }
@@ -448,14 +442,14 @@
   <section class="rave-gate" id="rave-gate" role="dialog" aria-modal="true" aria-labelledby="rave-gate-title">
     <div class="rave-gate-art" aria-hidden="true"></div>
     <div class="rave-gate-confetti" aria-hidden="true">
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip1.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip2.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip1.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip2.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip1.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip2.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip1.png" alt="" />
-      <img src="https://res.cloudinary.com/w4sapiim/image/upload/v1791368088/strip2.png" alt="" />
+      <img src="strips/strip1.webp" alt="" />
+      <img src="strips/strip2.webp" alt="" />
+      <img src="strips/strip1.webp" alt="" />
+      <img src="strips/strip2.webp" alt="" />
+      <img src="strips/strip1.webp" alt="" />
+      <img src="strips/strip2.webp" alt="" />
+      <img src="strips/strip1.webp" alt="" />
+      <img src="strips/strip2.webp" alt="" />
     </div>
     <div class="rave-gate-graffiti" aria-hidden="true"><span>ALL // WHITE</span><span>PAAAAARTY</span><span>2 NYTZ</span></div>
     <div class="rave-gate-panel">
@@ -466,9 +460,6 @@
       <div class="rave-gate-meta"><span>Music on</span><span aria-hidden="true">/</span><span>Stay off-duty</span></div>
     </div>
   </section>
-  <div class="drink-offer" id="drink-offer" aria-hidden="true">
-    <img src="brands/guinness_drink_offer.png" alt="" />
-  </div>
   <audio id="rave-audio" loop autoplay preload="metadata">
     <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/mWQc996VFTCrKBAUXTALYquul4ih93QHzsTDNqlO.mp3" type="audio/mpeg" />
   </audio>
@@ -716,7 +707,6 @@
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/boat.png" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/gidihouse.jpeg" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/palour.png" alt="" loading="lazy" /></div>
-              <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/guiness.png" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/tradepal.png" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/eko.png" alt="" loading="lazy" /></div>
               <div class="sponsor-logo marquee-duplicate" aria-hidden="true"><img src="partners/amapianodistrict.jpg" alt="" loading="lazy" /></div>
@@ -724,7 +714,6 @@
               <div class="sponsor-logo"><img src="partners/boat.png" alt="Boat, 2026 partner" loading="lazy" /></div>
               <div class="sponsor-logo"><img src="partners/gidihouse.jpeg" alt="Gidi House, 2026 partner" loading="lazy" /></div>
               <div class="sponsor-logo"><img src="partners/palour.png" alt="Palour, 2026 partner" loading="lazy" /></div>
-              <div class="sponsor-logo"><img src="partners/guiness.png" alt="Guiness, 2026 partner" loading="lazy" /></div>
               <div class="sponsor-logo"><img src="partners/tradepal.png" alt="tradepal.png, 2026 partner" loading="lazy" /></div>
               <div class="sponsor-logo"><img src="partners/eko.png" alt="Eko, 2026 partner" loading="lazy" /></div>
               <div class="sponsor-logo"><img src="partners/amapianodistrict.jpg" alt="Amapiano District, 2026 partner" loading="lazy" /></div>
@@ -910,7 +899,6 @@
     const nav = document.getElementById('nav');
     const raveGate = document.getElementById('rave-gate');
     const raveGateEnter = document.getElementById('rave-gate-enter');
-    const drinkOffer = document.getElementById('drink-offer');
     const raveAudio = document.getElementById('rave-audio');
     const audioPlay = document.getElementById('audio-play');
     const navLinks = document.getElementById('nav-links');
@@ -1101,7 +1089,6 @@
       raveGate.setAttribute('aria-hidden', 'true');
       raveGate.removeAttribute('aria-modal');
       raveGate.classList.add('is-opening');
-      drinkOffer.classList.add('is-active');
       window.setTimeout(() => {
         raveGate.hidden = true;
       }, 900);
