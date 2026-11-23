@@ -15,7 +15,6 @@ const frontdeskEventSlug = process.env.FRONTDESK_EVENT_SLUG;
 const frontdeskWebhookSecret = process.env.FRONTDESK_WEBHOOK_SECRET;
 const frontdeskBaseUrl = 'https://api.frontdesk.africa/v1/store';
 const staticRoot = __dirname;
-const ticketSaleDeadline = new Date('2026-11-13T00:00:00+01:00').getTime();
 const referralClaimOpensAt = new Date(process.env.REFERRAL_CLAIM_OPENS_AT || '2026-12-07T00:00:00+01:00');
 const referralAttributionWindowMs = 30 * 24 * 60 * 60 * 1000;
 
@@ -349,6 +348,15 @@ app.post('/api/tickets/checkout', async (request, response) => {
   if (!requireFrontdeskConfiguration(response)) return;
 
   const { tickets, contact } = request.body || {};
+  if (request.body?.promoCode !== undefined && typeof request.body.promoCode !== 'string') {
+    return response.status(400).json({ error: 'Enter a valid promo code.' });
+  }
+  const requestedPromoCode = typeof request.body?.promoCode === 'string'
+    ? request.body.promoCode.trim()
+    : '';
+  if (requestedPromoCode.length > 40) {
+    return response.status(400).json({ error: 'Promo codes must be 40 characters or fewer.' });
+  }
   const requestedReferralCode = typeof request.body?.referralCode === 'string'
     ? request.body.referralCode.trim().toLowerCase()
     : '';
@@ -402,7 +410,7 @@ app.post('/api/tickets/checkout', async (request, response) => {
       headers: { 'Idempotency-Key': crypto.randomUUID() },
       body: JSON.stringify({
         tickets: normalizedTickets,
-        ...(Date.now() < ticketSaleDeadline ? { discountCode: 'OFFDUTY50' } : {}),
+        ...(requestedPromoCode ? { discountCode: requestedPromoCode } : {}),
         contact: {
           name: contact.name.trim().slice(0, 120),
           email: contact.email.trim().slice(0, 200),

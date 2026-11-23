@@ -71,7 +71,6 @@
     .ticket-dialog-inner { position: relative; z-index: 1; min-height: 100%; padding: 2.25rem; }
     .ticket-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
     .ticket-dialog-kicker { display: flex; align-items: center; gap: .65rem; white-space: nowrap; }
-    .ticket-sale-countdown { color: var(--gold-bright); font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
     .ticket-dialog h2 { margin-top: .55rem; color: #fff9ed; font-size: clamp(1.8rem, 5vw, 2.5rem); letter-spacing: -.04em; }
     .ticket-dialog-close { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.03); color: var(--muted); font-size: 1.25rem; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
     .ticket-dialog-close:hover { border-color: var(--gold-bright); background: rgba(200,150,42,.12); color: var(--gold-bright); }
@@ -96,10 +95,8 @@
     .ticket-option-name { display: block; color: #fff9ed; font-size: .96rem; font-weight: 700; }
     .ticket-option-note { display: block; margin-top: .25rem; color: rgba(255,255,255,.48); font-size: .72rem; }
     .ticket-option-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .55rem; margin-top: .45rem; color: var(--gold-bright); font-size: .82rem; font-weight: 700; white-space: nowrap; }
-    .ticket-option-price s { color: rgba(255,255,255,.48); font-size: .72rem; font-weight: 400; }
     .ticket-option-price strong { color: var(--gold-bright); font-size: inherit; }
     .ticket-table-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem; color: var(--ink); }
-    .ticket-table-price s { color: rgba(17,17,17,.48); font-size: .78rem; font-weight: 400; }
     .ticket-table-price strong { display: block; color: var(--ink); }
     .ticket-sales-proof { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
     .ticket-sales-proof span, .table-availability { display: inline-block; padding: .55rem .8rem; border: 1px solid rgba(240,198,92,.42); background: rgba(200,150,42,.08); color: var(--gold-bright); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -137,6 +134,15 @@
     .ticket-order-lines { display: grid; gap: .7rem; }
     .ticket-order-line { display: flex; justify-content: space-between; gap: 1rem; color: #fff9ed; font-size: .82rem; }
     .ticket-order-line span:last-child { white-space: nowrap; }
+    .ticket-promo { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; margin: .4rem 0; }
+    .ticket-promo label { color: rgba(255,255,255,.58); font-size: .67rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .ticket-promo-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; }
+    .ticket-promo input { min-width: 0; min-height: 48px; padding: .7rem .85rem; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.28); color: var(--fog); font: inherit; }
+    .ticket-promo button { min-height: 48px; padding: .7rem 1rem; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.04); color: var(--fog); cursor: pointer; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .ticket-promo button:hover, .ticket-promo button:focus-visible { border-color: var(--gold-bright); color: var(--gold-bright); outline: 0; }
+    .ticket-promo-status { min-height: 1.3em; margin: -.7rem 0 0; color: var(--gold-bright); font-size: .76rem; }
+    .ticket-promo-status.error { color: #ff8e8e; }
+    .ticket-promo-status:empty { display: none; }
     .ticket-order-total { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid rgba(255,255,255,.18); }
     .ticket-order-total dd { color: var(--gold-bright); font-size: 1rem; }
     .ticket-fee-note { margin-top: .5rem; color: rgba(255,255,255,.45); font-size: .72rem; }
@@ -553,7 +559,7 @@
       .ticket-form .ticket-view#confirm-step-view .ticket-contact-summary p:nth-child(odd) { font-weight: 700; }
       .ticket-form .ticket-view#confirm-step-view .ticket-actions { margin-top: .35rem; }
     }
-    @media (max-width: 430px) { .brand { font-size: .72rem; } .brand-mark { width: 38px; height: 38px; } .nav-cta { display: none; } .hero-title-line { left: 0; } .hero-meta { display: grid; grid-template-columns: 1fr 1fr; } .experiences { grid-template-columns: 1fr; } .experience { min-height: 190px; } .ticket-dialog-kicker { gap: .35rem; } .ticket-dialog-kicker .eyebrow { font-size: .58rem; letter-spacing: .1em; } .ticket-sale-countdown { font-size: .56rem; letter-spacing: .03em; } }
+    @media (max-width: 430px) { .brand { font-size: .72rem; } .brand-mark { width: 38px; height: 38px; } .nav-cta { display: none; } .hero-title-line { left: 0; } .hero-meta { display: grid; grid-template-columns: 1fr 1fr; } .experiences { grid-template-columns: 1fr; } .experience { min-height: 190px; } .ticket-dialog-kicker { gap: .35rem; } .ticket-dialog-kicker .eyebrow { font-size: .58rem; letter-spacing: .1em; } }
   </style>
 </head>
 <body>
@@ -734,8 +740,8 @@
           <table class="ticket-table">
             <thead><tr><th>Tier</th><th>Price</th><th>What's included</th><th>Purpose</th></tr></thead>
             <tbody>
-              <tr><td>VIP Cocktail<small>120+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="VIP Cocktail">Loading live price...</span><small class="ticket-sale-copy">per person · 50% off with OFFDUTY50 through November 12, 2026</small></td><td>Named cocktail table, one complimentary cocktail, headset and finger food. Standing access keeps people moving and mingling.</td><td>The networking engine.</td></tr>
-              <tr><td>Standard<small>200+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="Standard">Loading live price...</span><small class="ticket-sale-copy">per person · 50% off with OFFDUTY50 through November 12, 2026</small></td><td>Full festival grounds: stage, food trucks, games and installations. Standing only.</td><td>Volume and energy: the crowd that makes it feel alive.</td></tr>
+              <tr><td>VIP Cocktail<small>120+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="VIP Cocktail">Loading live price...</span><small>per person</small></td><td>Named cocktail table, one complimentary cocktail, headset and finger food. Standing access keeps people moving and mingling.</td><td>The networking engine.</td></tr>
+              <tr><td>Standard<small>200+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="Standard">Loading live price...</span><small>per person</small></td><td>Full festival grounds: stage, food trucks, games and installations. Standing only.</td><td>Volume and energy: the crowd that makes it feel alive.</td></tr>
               <tr><td>Investor Lounge</td><td>Badge only</td><td>A curated space inside the festival where investors and founders connect: same energy, higher-stakes conversation.</td><td>Strictly by invitation.</td></tr>
             </tbody>
           </table>
@@ -943,7 +949,7 @@
   <dialog class="ticket-dialog" id="ticket-dialog" aria-labelledby="ticket-dialog-title">
     <div class="ticket-dialog-inner">
       <div class="ticket-dialog-header">
-        <div><div class="ticket-dialog-kicker"><div class="eyebrow">Off-Duty checkout</div><span class="ticket-sale-countdown" id="ticket-sale-countdown"></span></div><h2 id="ticket-dialog-title">Choose your access.</h2></div>
+        <div><div class="ticket-dialog-kicker"><div class="eyebrow">Off-Duty checkout</div></div><h2 id="ticket-dialog-title">Choose your access.</h2></div>
         <button class="ticket-dialog-close" id="ticket-dialog-close" type="button" aria-label="Close ticket checkout">&times;</button>
       </div>
       <div class="ticket-steps" aria-label="Checkout progress">
@@ -959,7 +965,6 @@
             <div><span>Admissions</span><strong id="ticket-cart-count">0 tickets</strong></div>
             <dl class="ticket-cart-prices">
               <div><dt>Subtotal</dt><dd id="ticket-cart-subtotal">NGN 0</dd></div>
-              <div id="ticket-cart-discount-row"><dt>OFFDUTY50 · 50% off</dt><dd id="ticket-cart-discount"></dd></div>
               <div class="ticket-cart-total"><dt>Total</dt><dd id="ticket-cart-total">NGN 0</dd></div>
             </dl>
           </div>
@@ -996,10 +1001,14 @@
           <div class="ticket-order-lines" id="summary-ticket-lines"></div>
           <dl class="ticket-summary">
             <div class="ticket-summary-row"><dt>Subtotal</dt><dd id="summary-subtotal"></dd></div>
-            <div class="ticket-summary-row" id="summary-discount-row"><dt>OFFDUTY50 · 50% off</dt><dd id="summary-discount"></dd></div>
             <div class="ticket-summary-row ticket-order-total"><dt>Total</dt><dd id="summary-total"></dd></div>
           </dl>
-          <p class="ticket-fee-note">Any payment fees are confirmed in secure checkout.</p>
+          <div class="ticket-promo">
+            <label for="ticket-promo-code">Promo code (optional)</label>
+            <div class="ticket-promo-controls"><input id="ticket-promo-code" type="text" autocomplete="off" maxlength="40" placeholder="Enter code" /><button id="ticket-apply-promo" type="button">Apply</button></div>
+          </div>
+          <p class="ticket-promo-status" id="ticket-promo-status" role="status"></p>
+          <p class="ticket-fee-note">Promo codes and any payment fees are confirmed in secure checkout.</p>
           <div class="ticket-contact-summary"><p><strong>Your details</strong></p><p id="summary-buyer"></p><p><strong>Ticket holder</strong></p><p id="summary-recipient"></p></div>
           <p class="ticket-form-status" id="ticket-form-status" role="status"></p>
           <div class="ticket-actions"><button class="btn btn-ghost" id="ticket-back-to-details" type="button">Back</button><button class="btn btn-gold" id="ticket-submit" type="submit">Continue to payment</button></div>
@@ -1086,22 +1095,6 @@
     const partnerCards = Array.from(document.querySelectorAll('.partner-showcase .sponsor-logo'));
     const previouslyCards = Array.from(document.querySelectorAll('.sponsor-showcase .sponsor-logo'));
     const cometLayer = document.querySelector('.comet-layer');
-    const ticketSaleDeadline = new Date('2026-11-13T00:00:00+01:00').getTime();
-    const isTicketDiscountActive = () => Date.now() < ticketSaleDeadline;
-    function updateTicketSaleCountdown() {
-      const countdown = document.getElementById('ticket-sale-countdown');
-      const remaining = ticketSaleDeadline - Date.now();
-      if (remaining <= 0) {
-        countdown.textContent = '50% discount ended';
-        return;
-      }
-
-      const days = Math.ceil(remaining / (24 * 60 * 60 * 1000));
-      countdown.textContent = `50% off ends in ${days} ${days === 1 ? 'day' : 'days'}`;
-    }
-
-    updateTicketSaleCountdown();
-    setInterval(updateTicketSaleCountdown, 60 * 1000);
     const isDesktop = () => window.matchMedia('(min-width: 701px)').matches;
     const cometTargets = [partnerCards[1] || partnerCards[0], previouslyCards[0], partnerCards[3] || partnerCards[0]];
     let cometState = { x: -30, y: window.innerHeight * .2, vx: 0, vy: 0, targetIndex: 0, lastTime: 0, pauseUntil: 0, sectionWasVisible: false, started: false, finished: false };
@@ -1357,6 +1350,9 @@
     const ticketForm = document.getElementById('ticket-form');
     const ticketOptions = document.getElementById('ticket-options');
     const ticketStatus = document.getElementById('ticket-selection-status');
+    const ticketPromoCode = document.getElementById('ticket-promo-code');
+    const ticketPromoStatus = document.getElementById('ticket-promo-status');
+    const ticketApplyPromo = document.getElementById('ticket-apply-promo');
     const ticketGuestFields = document.getElementById('ticket-guest-fields');
     const ticketGuestName = document.getElementById('ticket-guest-name');
     const ticketToConfirm = document.getElementById('ticket-to-confirm');
@@ -1374,6 +1370,7 @@
     let ticketTypesPromise = null;
     const ticketQuantities = new Map();
     const ticketTypesByRef = new Map();
+    let appliedPromoCode = '';
     let activeLeadId = null;
     let activeLeadCheckoutOpened = false;
     const referralStorageKey = 'onchain-festival-referral';
@@ -1420,17 +1417,9 @@
         return;
       }
 
-      const regular = document.createElement('s');
-      regular.textContent = formatNaira(regularPrice);
-      if (isTicketDiscountActive()) {
-        const discounted = document.createElement('strong');
-        discounted.textContent = formatNaira(Math.round(regularPrice / 2));
-        element.replaceChildren(regular, discounted);
-      } else {
-        const price = document.createElement('strong');
-        price.textContent = formatNaira(regularPrice);
-        element.replaceChildren(price);
-      }
+      const price = document.createElement('strong');
+      price.textContent = formatNaira(regularPrice);
+      element.replaceChildren(price);
     }
 
     function updateTicketTablePrices() {
@@ -1449,9 +1438,6 @@
         if (ticket) renderTicketPrice(option.querySelector('.ticket-option-price'), ticket);
       });
       updateTicketTablePrices();
-      document.querySelectorAll('.ticket-sale-copy').forEach(note => {
-        note.hidden = !isTicketDiscountActive();
-      });
       updateCartSummary();
     }
 
@@ -1646,20 +1632,12 @@
       const subtotal = selectedTickets.reduce((total, selected) => {
         return total + getTicketPriceMinor(ticketTypesByRef.get(selected.ticketTypeRef)) * selected.quantity;
       }, 0);
-      const total = isTicketDiscountActive()
-        ? selectedTickets.reduce((amount, selected) => amount + Math.round(getTicketPriceMinor(ticketTypesByRef.get(selected.ticketTypeRef)) / 2) * selected.quantity, 0)
-        : subtotal;
-      const discount = subtotal - total;
       const count = getTotalQuantity();
       document.getElementById('ticket-cart-count').textContent = `${count} ${count === 1 ? 'ticket' : 'tickets'}`;
       document.getElementById('ticket-cart-subtotal').textContent = formatNaira(subtotal);
-      document.getElementById('ticket-cart-discount-row').hidden = !discount;
-      document.getElementById('ticket-cart-discount').textContent = `-${formatNaira(discount)}`;
-      document.getElementById('ticket-cart-total').textContent = formatNaira(total);
+      document.getElementById('ticket-cart-total').textContent = formatNaira(subtotal);
       document.getElementById('summary-subtotal').textContent = formatNaira(subtotal);
-      document.getElementById('summary-discount-row').hidden = !discount;
-      document.getElementById('summary-discount').textContent = `-${formatNaira(discount)}`;
-      document.getElementById('summary-total').textContent = formatNaira(total);
+      document.getElementById('summary-total').textContent = formatNaira(subtotal);
     }
 
     function showTicketView(view) {
@@ -1694,6 +1672,9 @@
     function resetTicketFlow() {
       ticketQuantities.clear();
       ticketForm.reset();
+      appliedPromoCode = '';
+      ticketPromoStatus.textContent = '';
+      ticketPromoStatus.classList.remove('error');
       ticketStatus.textContent = '';
       confirmationStatus.textContent = '';
       ticketOptions.querySelectorAll('.ticket-option').forEach(option => {
@@ -1726,12 +1707,6 @@
       catch (error) { ticketStatus.textContent = error.message; }
     }));
     loadTicketTypes().catch(error => console.error('Ticket price preload failed:', error.message));
-    if (isTicketDiscountActive()) {
-      setTimeout(() => {
-        refreshTicketPriceDisplays();
-        updateTicketSaleCountdown();
-      }, ticketSaleDeadline - Date.now());
-    }
     if (new URLSearchParams(window.location.search).get('tickets') === '1') {
       document.querySelector('.frontdesk-cta-button').click();
     }
@@ -1777,10 +1752,31 @@
       }
     });
     document.getElementById('ticket-back-to-details').addEventListener('click', () => showTicketView('details'));
+    ticketPromoCode.addEventListener('input', () => {
+      appliedPromoCode = '';
+      ticketPromoStatus.textContent = '';
+      ticketPromoStatus.classList.remove('error');
+    });
+    ticketApplyPromo.addEventListener('click', () => {
+      const promoCode = ticketPromoCode.value.trim();
+      if (!promoCode) {
+        appliedPromoCode = '';
+        ticketPromoStatus.textContent = 'Enter a promo code.';
+        ticketPromoStatus.classList.add('error');
+        return;
+      }
+      appliedPromoCode = promoCode;
+      ticketPromoStatus.textContent = 'Code added. Frontdesk will validate it in secure checkout.';
+      ticketPromoStatus.classList.remove('error');
+    });
     ticketForm.addEventListener('submit', async event => {
       event.preventDefault();
       const selectedTickets = getSelectedTickets();
       if (!selectedTickets.length || getTotalQuantity() > 20) return;
+      if (ticketPromoCode.value.trim() && ticketPromoCode.value.trim() !== appliedPromoCode) {
+        confirmationStatus.textContent = 'Apply your promo code before continuing, or clear the field.';
+        return;
+      }
       ticketSubmit.disabled = true;
       confirmationStatus.textContent = 'Opening secure checkout...';
       const formData = new FormData(ticketForm);
@@ -1791,6 +1787,7 @@
           body: JSON.stringify({
             tickets: selectedTickets,
             referralCode: activeReferralCode || '',
+            promoCode: appliedPromoCode,
             contact: { name: formData.get('name'), email: formData.get('email'), phone: formData.get('phone') }
           })
         });
