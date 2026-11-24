@@ -619,7 +619,7 @@
         <!-- put this text under the title: Africa's First Ever Tech Culture Rave -->
         <p class="hero-subtitle">Africa's First Ever Tech Rave</p>
         <div class="hero-actions">
-          <a class="btn btn-gold frontdesk-cta-button">Secure a Spot <img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" /></a>
+          <a class="btn btn-gold frontdesk-cta-button">Get your tickets <img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" /></a>
           <a class="btn btn-ghost" href="sponsorship_prospectus.pdf" target="_blank" rel="noopener">Sponsor Deck<img class="btn-arrow-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-up-right.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" /></a>
           <a class="btn btn-ghost" href="#experience">The experience</a>
           <a class="btn btn-ghost" href="#inspo">Dress Inspo</a>
@@ -719,7 +719,7 @@
                 <li>Private Entry &amp; Exit</li>
               </ul>
               <div class="table-reservation-price-row">
-                <p class="table-reservation-price">NGN 2,000,000 per table of 5</p>
+                <p class="table-reservation-price">NGN 1,000,000 per table of 5</p>
                 <a class="btn btn-gold table-reservation-book" href="https://wa.me/2349071679312" target="_blank" rel="noopener">Book your table now</a>
               </div>
               <p><strong>Ideal for:</strong> C-Suite Hosts, Venture Capital Partners, Corporate Innovation Teams, and Enterprise Brand Sponsors.</p>
@@ -740,8 +740,8 @@
           <table class="ticket-table">
             <thead><tr><th>Tier</th><th>Price</th><th>What's included</th><th>Purpose</th></tr></thead>
             <tbody>
-              <tr><td>VIP Cocktail<small>120+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="VIP Cocktail">Loading live price...</span><small>per person</small></td><td>Named cocktail table, one complimentary cocktail, headset and finger food. Standing access keeps people moving and mingling.</td><td>The networking engine.</td></tr>
-              <tr><td>Standard<small>200+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="Standard">Loading live price...</span><small>per person</small></td><td>Full festival grounds: stage, food trucks, games and installations. Standing only.</td><td>Volume and energy: the crowd that makes it feel alive.</td></tr>
+              <tr><td>VIP Cocktail<small>120+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="VIP Cocktail">Loading live price...</span><small>per person · 20% off with OFFDUTY20 when no other promo code is entered</small></td><td>Named cocktail table, one complimentary cocktail, headset and finger food. Standing access keeps people moving and mingling.</td><td>The networking engine.</td></tr>
+              <tr><td>Standard<small>200+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="Standard">Loading live price...</span><small>per person · 20% off with OFFDUTY20 when no other promo code is entered</small></td><td>Full festival grounds: stage, food trucks, games and installations. Standing only.</td><td>Volume and energy: the crowd that makes it feel alive.</td></tr>
               <tr><td>Investor Lounge</td><td>Badge only</td><td>A curated space inside the festival where investors and founders connect: same energy, higher-stakes conversation.</td><td>Strictly by invitation.</td></tr>
             </tbody>
           </table>
@@ -965,6 +965,7 @@
             <div><span>Admissions</span><strong id="ticket-cart-count">0 tickets</strong></div>
             <dl class="ticket-cart-prices">
               <div><dt>Subtotal</dt><dd id="ticket-cart-subtotal">NGN 0</dd></div>
+              <div id="ticket-cart-discount-row"><dt>OFFDUTY20 · 20% off</dt><dd id="ticket-cart-discount"></dd></div>
               <div class="ticket-cart-total"><dt>Total</dt><dd id="ticket-cart-total">NGN 0</dd></div>
             </dl>
           </div>
@@ -1001,6 +1002,7 @@
           <div class="ticket-order-lines" id="summary-ticket-lines"></div>
           <dl class="ticket-summary">
             <div class="ticket-summary-row"><dt>Subtotal</dt><dd id="summary-subtotal"></dd></div>
+            <div class="ticket-summary-row" id="summary-discount-row"><dt>OFFDUTY20 · 20% off</dt><dd id="summary-discount"></dd></div>
             <div class="ticket-summary-row ticket-order-total"><dt>Total</dt><dd id="summary-total"></dd></div>
           </dl>
           <div class="ticket-promo">
@@ -1008,7 +1010,7 @@
             <div class="ticket-promo-controls"><input id="ticket-promo-code" type="text" autocomplete="off" maxlength="40" placeholder="Enter code" /><button id="ticket-apply-promo" type="button">Apply</button></div>
           </div>
           <p class="ticket-promo-status" id="ticket-promo-status" role="status"></p>
-          <p class="ticket-fee-note">Promo codes and any payment fees are confirmed in secure checkout.</p>
+          <p class="ticket-fee-note">A 20% OFFDUTY20 discount is automatic unless you enter another promo code. Promo codes and any payment fees are confirmed in secure checkout.</p>
           <div class="ticket-contact-summary"><p><strong>Your details</strong></p><p id="summary-buyer"></p><p><strong>Ticket holder</strong></p><p id="summary-recipient"></p></div>
           <p class="ticket-form-status" id="ticket-form-status" role="status"></p>
           <div class="ticket-actions"><button class="btn btn-ghost" id="ticket-back-to-details" type="button">Back</button><button class="btn btn-gold" id="ticket-submit" type="submit">Continue to payment</button></div>
@@ -1410,6 +1412,10 @@
       return `NGN ${(amountMinor / 100).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
+    function hasCustomPromoCode() {
+      return ticketPromoCode.value.trim().length > 0;
+    }
+
     function renderTicketPrice(element, ticket, quantity = 1) {
       const regularPrice = getTicketPriceMinor(ticket) * quantity;
       if (!regularPrice) {
@@ -1417,9 +1423,20 @@
         return;
       }
 
-      const price = document.createElement('strong');
-      price.textContent = formatNaira(regularPrice);
-      element.replaceChildren(price);
+      if (hasCustomPromoCode()) {
+        const price = document.createElement('strong');
+        price.textContent = formatNaira(regularPrice);
+        element.replaceChildren(price);
+        return;
+      }
+
+      const regular = document.createElement('s');
+      regular.textContent = formatNaira(regularPrice);
+      const discounted = document.createElement('strong');
+      discounted.textContent = formatNaira(
+        regularPrice - Math.round(getTicketPriceMinor(ticket) * .2) * quantity
+      );
+      element.replaceChildren(regular, discounted);
     }
 
     function updateTicketTablePrices() {
@@ -1632,12 +1649,22 @@
       const subtotal = selectedTickets.reduce((total, selected) => {
         return total + getTicketPriceMinor(ticketTypesByRef.get(selected.ticketTypeRef)) * selected.quantity;
       }, 0);
+      const discount = hasCustomPromoCode()
+        ? 0
+        : selectedTickets.reduce((amount, selected) => {
+          return amount + Math.round(getTicketPriceMinor(ticketTypesByRef.get(selected.ticketTypeRef)) * .2) * selected.quantity;
+        }, 0);
+      const total = subtotal - discount;
       const count = getTotalQuantity();
       document.getElementById('ticket-cart-count').textContent = `${count} ${count === 1 ? 'ticket' : 'tickets'}`;
       document.getElementById('ticket-cart-subtotal').textContent = formatNaira(subtotal);
-      document.getElementById('ticket-cart-total').textContent = formatNaira(subtotal);
+      document.getElementById('ticket-cart-discount-row').hidden = !discount;
+      document.getElementById('ticket-cart-discount').textContent = `-${formatNaira(discount)}`;
+      document.getElementById('ticket-cart-total').textContent = formatNaira(total);
       document.getElementById('summary-subtotal').textContent = formatNaira(subtotal);
-      document.getElementById('summary-total').textContent = formatNaira(subtotal);
+      document.getElementById('summary-discount-row').hidden = !discount;
+      document.getElementById('summary-discount').textContent = `-${formatNaira(discount)}`;
+      document.getElementById('summary-total').textContent = formatNaira(total);
     }
 
     function showTicketView(view) {
@@ -1756,6 +1783,8 @@
       appliedPromoCode = '';
       ticketPromoStatus.textContent = '';
       ticketPromoStatus.classList.remove('error');
+      refreshTicketPriceDisplays();
+      updateSummary();
     });
     ticketApplyPromo.addEventListener('click', () => {
       const promoCode = ticketPromoCode.value.trim();
@@ -1768,6 +1797,8 @@
       appliedPromoCode = promoCode;
       ticketPromoStatus.textContent = 'Code added. Frontdesk will validate it in secure checkout.';
       ticketPromoStatus.classList.remove('error');
+      refreshTicketPriceDisplays();
+      updateSummary();
     });
     ticketForm.addEventListener('submit', async event => {
       event.preventDefault();
