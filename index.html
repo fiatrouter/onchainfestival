@@ -965,7 +965,7 @@
             <div><span>Admissions</span><strong id="ticket-cart-count">0 tickets</strong></div>
             <dl class="ticket-cart-prices">
               <div><dt>Subtotal</dt><dd id="ticket-cart-subtotal">NGN 0</dd></div>
-              <div id="ticket-cart-discount-row"><dt>OFFDUTY20 · 20% off</dt><dd id="ticket-cart-discount"></dd></div>
+              <div id="ticket-cart-discount-row"><dt>OFFDUTY10 · 10% off</dt><dd id="ticket-cart-discount"></dd></div>
               <div class="ticket-cart-total"><dt>Total</dt><dd id="ticket-cart-total">NGN 0</dd></div>
             </dl>
           </div>
@@ -1652,7 +1652,7 @@
       const discount = hasCustomPromoCode()
         ? 0
         : selectedTickets.reduce((amount, selected) => {
-          return amount + Math.round(getTicketPriceMinor(ticketTypesByRef.get(selected.ticketTypeRef)) * .2) * selected.quantity;
+          return amount + Math.round(getTicketPriceMinor(ticketTypesByRef.get(selected.ticketTypeRef)) * .1) * selected.quantity;
         }, 0);
       const total = subtotal - discount;
       const count = getTotalQuantity();
