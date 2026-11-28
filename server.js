@@ -354,7 +354,7 @@ app.post('/api/tickets/checkout', async (request, response) => {
   const requestedPromoCode = typeof request.body?.promoCode === 'string'
     ? request.body.promoCode.trim()
     : '';
-  const discountCode = requestedPromoCode || 'OFFDUTY20';
+  const discountCode = requestedPromoCode || 'OFFDUTY10';
   if (requestedPromoCode.length > 40) {
     return response.status(400).json({ error: 'Promo codes must be 40 characters or fewer.' });
   }

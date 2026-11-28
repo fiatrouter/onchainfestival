@@ -740,8 +740,8 @@
           <table class="ticket-table">
             <thead><tr><th>Tier</th><th>Price</th><th>What's included</th><th>Purpose</th></tr></thead>
             <tbody>
-              <tr><td>VIP Cocktail<small>120+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="VIP Cocktail">Loading live price...</span><small>per person · 20% off with OFFDUTY20 when no other promo code is entered</small></td><td>Named cocktail table, one complimentary cocktail, headset and finger food. Standing access keeps people moving and mingling.</td><td>The networking engine.</td></tr>
-              <tr><td>Standard<small>200+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="Standard">Loading live price...</span><small>per person · 20% off with OFFDUTY20 when no other promo code is entered</small></td><td>Full festival grounds: stage, food trucks, games and installations. Standing only.</td><td>Volume and energy: the crowd that makes it feel alive.</td></tr>
+              <tr><td>VIP Cocktail<small>120+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="VIP Cocktail">Loading live price...</span><small>per person · 10% off with OFFDUTY10 when no other promo code is entered</small></td><td>Named cocktail table, one complimentary cocktail, headset and finger food. Standing access keeps people moving and mingling.</td><td>The networking engine.</td></tr>
+              <tr><td>Standard<small>200+ tickets sold</small></td><td><span class="ticket-table-price" data-ticket-name="Standard">Loading live price...</span><small>per person · 10% off with OFFDUTY10 when no other promo code is entered</small></td><td>Full festival grounds: stage, food trucks, games and installations. Standing only.</td><td>Volume and energy: the crowd that makes it feel alive.</td></tr>
               <tr><td>Investor Lounge</td><td>Badge only</td><td>A curated space inside the festival where investors and founders connect: same energy, higher-stakes conversation.</td><td>Strictly by invitation.</td></tr>
             </tbody>
           </table>
@@ -1002,7 +1002,7 @@
           <div class="ticket-order-lines" id="summary-ticket-lines"></div>
           <dl class="ticket-summary">
             <div class="ticket-summary-row"><dt>Subtotal</dt><dd id="summary-subtotal"></dd></div>
-            <div class="ticket-summary-row" id="summary-discount-row"><dt>OFFDUTY20 · 20% off</dt><dd id="summary-discount"></dd></div>
+            <div class="ticket-summary-row" id="summary-discount-row"><dt>OFFDUTY10 · 10% off</dt><dd id="summary-discount"></dd></div>
             <div class="ticket-summary-row ticket-order-total"><dt>Total</dt><dd id="summary-total"></dd></div>
           </dl>
           <div class="ticket-promo">
@@ -1010,7 +1010,7 @@
             <div class="ticket-promo-controls"><input id="ticket-promo-code" type="text" autocomplete="off" maxlength="40" placeholder="Enter code" /><button id="ticket-apply-promo" type="button">Apply</button></div>
           </div>
           <p class="ticket-promo-status" id="ticket-promo-status" role="status"></p>
-          <p class="ticket-fee-note">A 20% OFFDUTY20 discount is automatic unless you enter another promo code. Promo codes and any payment fees are confirmed in secure checkout.</p>
+          <p class="ticket-fee-note">A 10% OFFDUTY10 discount is automatic unless you enter another promo code. Promo codes and any payment fees are confirmed in secure checkout.</p>
           <div class="ticket-contact-summary"><p><strong>Your details</strong></p><p id="summary-buyer"></p><p><strong>Ticket holder</strong></p><p id="summary-recipient"></p></div>
           <p class="ticket-form-status" id="ticket-form-status" role="status"></p>
           <div class="ticket-actions"><button class="btn btn-ghost" id="ticket-back-to-details" type="button">Back</button><button class="btn btn-gold" id="ticket-submit" type="submit">Continue to payment</button></div>
@@ -1434,7 +1434,7 @@
       regular.textContent = formatNaira(regularPrice);
       const discounted = document.createElement('strong');
       discounted.textContent = formatNaira(
-        regularPrice - Math.round(getTicketPriceMinor(ticket) * .2) * quantity
+        regularPrice - Math.round(getTicketPriceMinor(ticket) * .1) * quantity
       );
       element.replaceChildren(regular, discounted);
     }
