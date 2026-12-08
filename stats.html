@@ -17,6 +17,21 @@
     .label { color: #c9bdb1; font: 12px sans-serif; letter-spacing: .12em; text-transform: uppercase; }
     .value { display: block; font-size: 48px; margin-top: 12px; }
     #status { color: #c9bdb1; min-height: 1.5em; }
+    .traffic-section { margin-top: 40px; }
+    .traffic-section h2 { color: #e8b84b; font-size: 24px; font-weight: 400; margin-bottom: 8px; }
+    .traffic-section p { color: #c9bdb1; }
+    .traffic-chart { display: block; width: 100%; height: auto; overflow: visible; }
+    .traffic-chart text { fill: #c9bdb1; font: 12px sans-serif; }
+    .traffic-gridline { stroke: #6b1e2e; stroke-width: 1; }
+    .traffic-line { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+    .traffic-pageviews { stroke: #e8b84b; }
+    .traffic-visitors { stroke: #71c7a6; }
+    .traffic-clicks { stroke: #ef8294; }
+    .traffic-legend { display: flex; flex-wrap: wrap; gap: 20px; color: #c9bdb1; font: 13px sans-serif; }
+    .traffic-legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; background: currentColor; }
+    .legend-pageviews { color: #e8b84b; }
+    .legend-visitors { color: #71c7a6; }
+    .legend-clicks { color: #ef8294; }
     .country-section { margin-top: 40px; }
     .country-section h2 { color: #e8b84b; font-size: 24px; font-weight: 400; margin-bottom: 16px; }
     .country-table { border-collapse: collapse; width: 100%; text-align: left; }
@@ -58,6 +73,19 @@
     <div class="card"><span class="label">Unique visitors · 30 days</span><strong class="value" id="visitors">-</strong></div>
     <div class="card"><span class="label">Page views · 30 days</span><strong class="value" id="views">-</strong></div>
     <div class="card"><span class="label">Registration clicks · 30 days</span><strong class="value" id="clicks">-</strong></div>
+  </section>
+  <section class="traffic-section" aria-live="polite">
+    <h2>Traffic · last 48 hours</h2>
+    <p>Hourly page views, unique visitors, and registration clicks. Times are shown in your local timezone.</p>
+    <div class="traffic-legend" aria-hidden="true">
+      <span class="legend-pageviews">Page views</span>
+      <span class="legend-visitors">Unique visitors</span>
+      <span class="legend-clicks">Registration clicks</span>
+    </div>
+    <svg id="traffic-chart" class="traffic-chart" viewBox="0 0 960 300" role="img" aria-labelledby="traffic-chart-title traffic-chart-description">
+      <title id="traffic-chart-title">Hourly website traffic for the last 48 hours</title>
+      <desc id="traffic-chart-description">Hourly page views, distinct visitors, and registration clicks.</desc>
+    </svg>
   </section>
   <section class="country-section" aria-live="polite">
     <h2>Visitors by country · 30 days</h2>
@@ -247,6 +275,72 @@ Lagos • 9–10 December 2026`;
       return cell;
     }
 
+    function renderTrafficChart(traffic) {
+      const svg = document.getElementById('traffic-chart');
+      const svgNamespace = 'http://www.w3.org/2000/svg';
+      const left = 64;
+      const top = 20;
+      const width = 872;
+      const height = 220;
+      const series = [
+        { key: 'pageViews', className: 'traffic-pageviews', label: 'Page views' },
+        { key: 'uniqueVisitors', className: 'traffic-visitors', label: 'Unique visitors' },
+        { key: 'registrationClicks', className: 'traffic-clicks', label: 'Registration clicks' }
+      ];
+      const maxValue = Math.max(1, ...traffic.flatMap(hour => series.map(item => hour[item.key])));
+      const tickStep = Math.max(1, Math.ceil(maxValue / 4));
+      const axisMax = tickStep * 4;
+
+      svg.replaceChildren();
+      const title = document.createElementNS(svgNamespace, 'title');
+      title.id = 'traffic-chart-title';
+      title.textContent = 'Hourly website traffic for the last 48 hours';
+      const description = document.createElementNS(svgNamespace, 'desc');
+      description.id = 'traffic-chart-description';
+      description.textContent = 'Hourly page views, distinct visitors, and registration clicks.';
+      svg.append(title, description);
+
+      for (let tick = 0; tick <= 4; tick += 1) {
+        const y = top + height - (tick / 4) * height;
+        const gridline = document.createElementNS(svgNamespace, 'line');
+        gridline.setAttribute('x1', left);
+        gridline.setAttribute('x2', left + width);
+        gridline.setAttribute('y1', y);
+        gridline.setAttribute('y2', y);
+        gridline.setAttribute('class', 'traffic-gridline');
+        const label = document.createElementNS(svgNamespace, 'text');
+        label.setAttribute('x', left - 12);
+        label.setAttribute('y', y + 4);
+        label.setAttribute('text-anchor', 'end');
+        label.textContent = String(tick * tickStep);
+        svg.append(gridline, label);
+      }
+
+      traffic.forEach(function (hour, index) {
+        if (index % 6 !== 0 && index !== traffic.length - 1) return;
+        const x = left + (index / (traffic.length - 1)) * width;
+        const label = document.createElementNS(svgNamespace, 'text');
+        label.setAttribute('x', x);
+        label.setAttribute('y', top + height + 24);
+        label.setAttribute('text-anchor', index === 0 ? 'start' : index === traffic.length - 1 ? 'end' : 'middle');
+        label.textContent = new Date(hour.hour).toLocaleTimeString([], { month: 'short', day: 'numeric', hour: 'numeric' });
+        svg.append(label);
+      });
+
+      series.forEach(function (item) {
+        const points = traffic.map(function (hour, index) {
+          const x = left + (index / (traffic.length - 1)) * width;
+          const y = top + height - (hour[item.key] / axisMax) * height;
+          return `${x},${y}`;
+        }).join(' ');
+        const line = document.createElementNS(svgNamespace, 'polyline');
+        line.setAttribute('class', `traffic-line ${item.className}`);
+        line.setAttribute('points', points);
+        line.setAttribute('aria-label', item.label);
+        svg.append(line);
+      });
+    }
+
     function createGmailComposeUrl(recipients, subject, body) {
       const url = new URL('https://mail.google.com/mail/');
       url.searchParams.set('view', 'cm');
@@ -362,6 +456,7 @@ Lagos • 9–10 December 2026`;
         document.getElementById('visitors').textContent = stats.uniqueVisitors;
         document.getElementById('views').textContent = stats.pageViews;
         document.getElementById('clicks').textContent = stats.registrationClicks;
+        renderTrafficChart(stats.traffic48Hours || []);
         countryRows.replaceChildren();
         if (!stats.countries.length) {
           const row = document.createElement('tr');

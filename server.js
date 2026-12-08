@@ -772,6 +772,9 @@ app.get('/api/stats', async (request, response) => {
 
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
   const since24Hours = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  const currentHour = new Date();
+  currentHour.setUTCMinutes(0, 0, 0);
+  const since48Hours = new Date(currentHour.getTime() - 47 * 60 * 60 * 1000);
   try {
     const [stats] = await events.aggregate([
       { $match: { createdAt: { $gte: since } } },
@@ -828,12 +831,59 @@ app.get('/api/stats', async (request, response) => {
               }
             },
             { $sort: { uniqueVisitors: -1, pageViews: -1, country: 1 } }
+          ],
+          hourlyPageViews: [
+            { $match: { createdAt: { $gte: since48Hours }, eventType: 'page_view' } },
+            {
+              $group: {
+                _id: { $dateToString: { format: '%Y-%m-%dT%H:00:00Z', date: '$createdAt' } },
+                pageViews: { $sum: 1 },
+                visitors: { $addToSet: '$visitorId' }
+              }
+            },
+            {
+              $project: {
+                _id: 0,
+                hour: '$_id',
+                pageViews: 1,
+                uniqueVisitors: { $size: '$visitors' }
+              }
+            }
+          ],
+          hourlyClicks: [
+            { $match: { createdAt: { $gte: since48Hours }, eventType: 'registration_click' } },
+            {
+              $group: {
+                _id: { $dateToString: { format: '%Y-%m-%dT%H:00:00Z', date: '$createdAt' } },
+                registrationClicks: { $sum: 1 }
+              }
+            },
+            {
+              $project: {
+                _id: 0,
+                hour: '$_id',
+                registrationClicks: 1
+              }
+            }
           ]
         }
       }
     ]).toArray();
     const summary = stats?.summary?.[0];
     const last24Hours = stats?.last24Hours?.[0];
+    const hourlyPageViews = new Map((stats?.hourlyPageViews || []).map((hour) => [hour.hour, hour]));
+    const hourlyClicks = new Map((stats?.hourlyClicks || []).map((hour) => [hour.hour, hour.registrationClicks]));
+    const traffic48Hours = Array.from({ length: 48 }, (_, index) => {
+      const hour = new Date(since48Hours.getTime() + index * 60 * 60 * 1000);
+      const key = hour.toISOString().slice(0, 13) + ':00:00Z';
+      const pageViewData = hourlyPageViews.get(key);
+      return {
+        hour: key,
+        pageViews: pageViewData?.pageViews || 0,
+        uniqueVisitors: pageViewData?.uniqueVisitors || 0,
+        registrationClicks: hourlyClicks.get(key) || 0
+      };
+    });
 
     return response.json({
       period: { from: since.toISOString(), to: new Date().toISOString() },
@@ -841,7 +891,8 @@ app.get('/api/stats', async (request, response) => {
       uniqueVisitors: summary?.uniqueVisitors || 0,
       uniqueVisitors24Hours: last24Hours?.uniqueVisitors || 0,
       registrationClicks: summary?.registrationClicks || 0,
-      countries: stats?.countries || []
+      countries: stats?.countries || [],
+      traffic48Hours
     });
   } catch (error) {
     console.error('Stats read failed:', error.message);
